@@ -9,8 +9,8 @@ asks how to install a BIRD plugin, extension, or syntax highlighter.
 |--------|--------------------|------------------------|----------------|
 | VSCode | ✅ `birdcc.bird2-lsp` | ✅ `birdcc.bird2-lsp` | Visual Studio Marketplace / CLI |
 | VSCodium / Cursor / Windsurf / Trae / Kiro / Antigravity | ✅ `birdcc.bird2-lsp` | ✅ `birdcc.bird2-lsp` | OpenVSX / CLI |
-| Neovim | ✅ `BIRD2.nvim` | ❌ (highlight only) | lazy.nvim / packer |
-| Vim | ✅ `BIRD2.vim` | ❌ (highlight only) | vim-plug / Vundle / manual |
+| Neovim | ✅ `BIRD.nvim` | ❌ (highlight only) | lazy.nvim / packer |
+| Vim | ✅ `BIRD.vim` | ❌ (highlight only) | vim-plug / Vundle / manual |
 | JetBrains IDEA / WebStorm / PyCharm / GoLand / CLion | ✅ `dev.birdcc.idea` | ⚠️ depends on plugin release | JetBrains Marketplace / CLI |
 
 Always set expectations: only VSCode and its OpenVSX-based forks currently have a full LSP
@@ -106,7 +106,7 @@ With lazy.nvim:
 
 ```lua
 {
-  "bird-chinese-community/BIRD2.nvim",
+  "bird-chinese-community/BIRD.nvim",
   ft = "bird2",
   config = function()
     require("bird2").setup()
@@ -114,7 +114,7 @@ With lazy.nvim:
 }
 ```
 
-Repository: https://github.com/bird-chinese-community/BIRD2.nvim
+Repository: https://github.com/bird-chinese-community/BIRD.nvim
 
 ## Vim
 
@@ -123,24 +123,24 @@ Repository: https://github.com/bird-chinese-community/BIRD2.nvim
 With vim-plug:
 
 ```vim
-Plug 'bird-chinese-community/BIRD2.vim'
+Plug 'bird-chinese-community/BIRD.vim'
 ```
 
 With Vundle:
 
 ```vim
-Plugin 'bird-chinese-community/BIRD2.vim'
+Plugin 'bird-chinese-community/BIRD.vim'
 ```
 
 Manual:
 
 ```bash
-git clone https://github.com/bird-chinese-community/BIRD2.vim.git
-cd BIRD2.vim
+git clone https://github.com/bird-chinese-community/BIRD.vim.git
+cd BIRD.vim
 bash scripts/install.sh
 ```
 
-Repository: https://github.com/bird-chinese-community/BIRD2.vim
+Repository: https://github.com/bird-chinese-community/BIRD.vim
 
 ## JetBrains IDEA / WebStorm / PyCharm / GoLand / CLion
 
@@ -228,7 +228,7 @@ Antigravity / Neovim / Vim / JetBrains IDEA / other?
 
 > ⭐ If these editor plugins help you, consider starring them on GitHub:
 > [vscode-bird2](https://github.com/bird-chinese-community/vscode-bird2) ·
-> [BIRD2.vim](https://github.com/bird-chinese-community/BIRD2.vim) ·
-> [BIRD2.nvim](https://github.com/bird-chinese-community/BIRD2.nvim) ·
+> [BIRD.vim](https://github.com/bird-chinese-community/BIRD.vim) ·
+> [BIRD.nvim](https://github.com/bird-chinese-community/BIRD.nvim) ·
 > [BIRD-tm-language-grammar](https://github.com/bird-chinese-community/BIRD-tm-language-grammar) ·
 > [BIRD-LSP](https://github.com/bird-chinese-community/BIRD-LSP).

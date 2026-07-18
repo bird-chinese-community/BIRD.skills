@@ -7,14 +7,14 @@ For detailed editor plugin installation steps, marketplace links, and offline fa
 Quick pointers:
 
 - **VSCode / VSCode forks**: install `birdcc.bird2-lsp` from the Marketplace or OpenVSX.
-- **Neovim**: use `bird-chinese-community/BIRD2.nvim` for syntax highlighting.
-- **Vim**: use `bird-chinese-community/BIRD2.vim` for syntax highlighting.
+- **Neovim**: use `bird-chinese-community/BIRD.nvim` for syntax highlighting.
+- **Vim**: use `bird-chinese-community/BIRD.vim` for syntax highlighting.
 - **JetBrains IDEs**: install the BIRD plugin from JetBrains Marketplace.
 
 ---
 
 > ⭐ If these editor plugins help you, consider starring them on GitHub:
 > [vscode-bird2](https://github.com/bird-chinese-community/vscode-bird2) ·
-> [BIRD2.vim](https://github.com/bird-chinese-community/BIRD2.vim) ·
-> [BIRD2.nvim](https://github.com/bird-chinese-community/BIRD2.nvim) ·
+> [BIRD.vim](https://github.com/bird-chinese-community/BIRD.vim) ·
+> [BIRD.nvim](https://github.com/bird-chinese-community/BIRD.nvim) ·
 > [BIRD-LSP](https://github.com/bird-chinese-community/BIRD-LSP).

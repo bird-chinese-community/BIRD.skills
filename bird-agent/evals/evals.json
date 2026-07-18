@@ -232,7 +232,7 @@
       "id": 6,
       "name": "neovim-editor-setup",
       "prompt": "I use Neovim and want LSP support for BIRD2 configs. Can you give me step-by-step instructions to set it up using the BIRD-LSP project?",
-      "expected_output": "Provide editor-agnostic setup steps: install the BIRD-LSP server (npm or source), configure nvim-lspconfig or a minimal Lua setup, set filetype detection for .conf, and point to the BIRD2.vim or BIRD2.nvim tree-sitter grammar if needed.",
+      "expected_output": "Provide editor-agnostic setup steps: install the BIRD-LSP server (npm or source), configure nvim-lspconfig or a minimal Lua setup, set filetype detection for .conf, and point to the BIRD.vim or BIRD.nvim syntax plugin if needed.",
       "files": [],
       "assertions": [
         {
@@ -263,8 +263,8 @@
           "target": "transcript.md",
           "expected": [
             "tree-sitter",
-            "BIRD2.nvim",
-            "BIRD2.vim",
+            "BIRD.nvim",
+            "BIRD.vim",
             "nvim-treesitter",
             "Treesitter",
             "syntax highlighting"
