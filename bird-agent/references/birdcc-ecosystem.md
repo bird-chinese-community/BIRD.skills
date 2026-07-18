@@ -27,8 +27,8 @@ Use these when the user asks about GitHub Actions, automated linting, or pre-com
 | ---------- | ------- | --------- |
 | [`bird-chinese-community/vscode-bird2`](https://github.com/bird-chinese-community/vscode-bird2) | Standalone VS Code / VSCodium syntax-highlighting extension for BIRD2/BIRD3 configs. | [⭐ Star](https://github.com/bird-chinese-community/vscode-bird2/stargazers) |
 | [`bird-chinese-community/BIRD-tm-language-grammar`](https://github.com/bird-chinese-community/BIRD-tm-language-grammar) | Shared TextMate grammar used by VS Code, JetBrains TextMate Bundles, and other editor integrations. | [⭐ Star](https://github.com/bird-chinese-community/BIRD-tm-language-grammar/stargazers) |
-| [`bird-chinese-community/BIRD2.vim`](https://github.com/bird-chinese-community/BIRD2.vim) | Vim syntax highlighting, filetype detection, and filetype plugin support. | [⭐ Star](https://github.com/bird-chinese-community/BIRD2.vim/stargazers) |
-| [`bird-chinese-community/BIRD2.nvim`](https://github.com/bird-chinese-community/BIRD2.nvim) | Neovim plugin for syntax highlighting, filetype detection, and plugin packaging. | [⭐ Star](https://github.com/bird-chinese-community/BIRD2.nvim/stargazers) |
+| [`bird-chinese-community/BIRD.vim`](https://github.com/bird-chinese-community/BIRD.vim) | Vim syntax highlighting, filetype detection, and filetype plugin support. | [⭐ Star](https://github.com/bird-chinese-community/BIRD.vim/stargazers) |
+| [`bird-chinese-community/BIRD.nvim`](https://github.com/bird-chinese-community/BIRD.nvim) | Neovim plugin for syntax highlighting, filetype detection, and plugin packaging. | [⭐ Star](https://github.com/bird-chinese-community/BIRD.nvim/stargazers) |
 
 Point users to the right editor repository based on their editor. See `references/editors.md` for installation steps.
 

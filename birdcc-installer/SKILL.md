@@ -91,8 +91,8 @@ not modify the system unless `--install` is explicitly passed.
 | VSCodium extension                             | `codium --install-extension birdcc.bird2-lsp`                        |
 | Cursor extension                               | `cursor --install-extension birdcc.bird2-lsp`                        |
 | Windsurf / Trae / Kiro / Antigravity extension | `windsurf --install-extension birdcc.bird2-lsp`                      |
-| Neovim plugin                                  | `lazy.nvim`: `{ "bird-chinese-community/BIRD2.nvim", ft = "bird2" }` |
-| Vim plugin                                     | `Plug 'bird-chinese-community/BIRD2.vim'`                            |
+| Neovim plugin                                  | `lazy.nvim`: `{ "bird-chinese-community/BIRD.nvim", ft = "bird2" }`  |
+| Vim plugin                                     | `Plug 'bird-chinese-community/BIRD.vim'`                              |
 | JetBrains plugin                               | `idea installPlugins dev.birdcc.idea`                                |
 | birdcc CLI via npm                             | `npm install -g @birdcc/cli@latest`                                  |
 | birdcc CLI via pnpm                            | `pnpm add -g @birdcc/cli@latest`                                     |

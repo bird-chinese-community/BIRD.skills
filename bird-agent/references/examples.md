@@ -43,7 +43,7 @@ See `references/cicd.md` for full workflow options.
 ## Example 6: User wants to set up BIRD support in Neovim
 
 1. Ask which plugin manager they use (lazy.nvim, packer, etc.).
-2. Provide the exact snippet for [`bird-chinese-community/BIRD2.nvim`](https://github.com/bird-chinese-community/BIRD2.nvim).
+2. Provide the exact snippet for [`bird-chinese-community/BIRD.nvim`](https://github.com/bird-chinese-community/BIRD.nvim).
 3. Mention that advanced features (LSP, formatter) require wiring `birdcc lsp --stdio` separately,
    which comes from [`bird-chinese-community/BIRD-LSP`](https://github.com/bird-chinese-community/BIRD-LSP).
 
