@@ -1,0 +1,73 @@
+[project]
+name = "bird-skills-tooling"
+version = "2.0.0"
+description = "Engineering CLI for BIRD Agent Skills metadata, marketplaces, validation, and evaluations."
+authors = [{ name = "bird-chinese-community" }]
+requires-python = ">=3.14,<3.15"
+dependencies = ["pydantic>=2.12,<3", "pyyaml>=6,<7", "tomlkit>=0.14,<1", "typer>=0.21,<1"]
+
+[project.scripts]
+bird-skills = "bird_skills_tooling.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.26,<0.12.0"]
+build-backend = "uv_build"
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple"
+default = true
+
+[tool.pytest.ini_options]
+minversion = "9.0"
+addopts = [
+  "--import-mode=importlib",
+  "--strict-config",
+  "--strict-markers",
+  "--cov=bird_skills_tooling",
+  "--cov-report=term-missing",
+  "--cov-fail-under=85",
+  "-ra",
+]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["bird_skills_tooling"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+src = ["src", "tests"]
+include = ["src/**/*.py", "tests/**/*.py"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+  "COM812",
+  "CPY001",
+  "C901",
+  "D203",
+  "D213",
+  "FBT002",
+  "PLR0912",
+  "PLR0913",
+  "PLR0917",
+  "PERF401",
+  "TC001",
+  "TC003",
+  "TRY004",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["ANN", "D", "PLR2004", "S101"]
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[dependency-groups]
+dev = ["pytest>=9,<10", "pytest-cov>=7,<8", "ruff>=0.14,<1"]

@@ -97,7 +97,7 @@ venv.bak/
 
 # UV
 .uv/
-.python-version
+.bird-skills/
 
 # Node.js
 node_modules/

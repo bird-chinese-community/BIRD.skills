@@ -1,8 +1,8 @@
 {
   "name": "bird-skills",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Agent skills for BIRD routing daemon configuration, editor setup, and CI/CD workflows.",
+  "description": "Agent skills for BIRD projects, editor tooling, CI/CD, source research, and incident diagnosis.",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -10,7 +10,11 @@
     "lint:fix": "oxlint . --fix",
     "fmt": "oxfmt .",
     "fmt:check": "oxfmt --check .",
-    "check": "pnpm run lint && pnpm run fmt:check"
+    "python:lint": "uv run ruff check .",
+    "python:fmt:check": "uv run ruff format --check .",
+    "python:test": "uv run pytest",
+    "tooling:check": "uv run bird-skills check",
+    "check": "pnpm run lint && pnpm run fmt:check && pnpm run python:lint && pnpm run python:fmt:check && pnpm run python:test && pnpm run tooling:check"
   },
   "devDependencies": {
     "oxfmt": "0.55.0",
