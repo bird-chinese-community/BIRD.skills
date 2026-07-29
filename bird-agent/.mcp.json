@@ -2,12 +2,7 @@
   "mcpServers": {
     "bird-docs-query": {
       "command": "uv",
-      "args": [
-        "run",
-        "--directory",
-        "mcp/bird-docs-query-mcp",
-        "server.py"
-      ],
+      "args": ["run", "--directory", "mcp/bird-docs-query-mcp", "server.py"],
       "env": {
         "FASTMCP_SHOW_SERVER_BANNER": "false"
       }

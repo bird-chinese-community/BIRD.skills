@@ -18,8 +18,9 @@ import sys
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-BIRD_VSCODE_EXTENSION_ID = "birdcc.bird2-lsp"
-BIRD_JETBRAINS_PLUGIN_ID = "dev.birdcc.idea"
+BIRD_VSCODE_EXTENSION_PACK_ID = "birdcc.bird2-extension-pack"
+BIRD_VSCODE_LSP_EXTENSION_ID = "birdcc.bird2-lsp"
+BIRD_VSCODE_SYNTAX_EXTENSION_ID = "birdcc.vscode-bird2-conf"
 
 
 @dataclass(frozen=True)
@@ -340,12 +341,11 @@ def supports_flag(exe: str, flag: str) -> bool:
     return rc in {0, 1} and flag in f"{out}\n{err}"
 
 
-def marketplace_hint(product: Product, vscode_ext: str, jb_plugin: str) -> str:
+def marketplace_hint(product: Product, vscode_ext: str) -> str:
     if product.family == "jetbrains":
         return (
-            f"JetBrains Marketplace Plugin ID: {jb_plugin}"
-            if jb_plugin
-            else "No JetBrains plugin configured."
+            "Import the BIRD TextMate bundle from the vscode-bird2-conf VSIX; "
+            "there is no verified native BIRD JetBrains plugin."
         )
 
     if product.marketplace == "Visual Studio Marketplace":
@@ -357,42 +357,56 @@ def marketplace_hint(product: Product, vscode_ext: str, jb_plugin: str) -> str:
     return f"Search/install in the {product.name} extensions panel: {vscode_ext}"
 
 
-def _is_numeric_plugin_id(plugin_id: str) -> bool:
-    return plugin_id.isdigit()
-
-
-def deep_link(product: Product, vscode_ext: str, jb_plugin: str) -> str | None:
+def deep_link(product: Product, vscode_ext: str) -> str | None:
     if product.family == "vscode-like":
         return f"{product.id}:extension/{vscode_ext}"
-    if product.family == "jetbrains" and jb_plugin:
-        if _is_numeric_plugin_id(jb_plugin):
-            return f"https://plugins.jetbrains.com/plugin/{jb_plugin}"
-        return f"https://plugins.jetbrains.com/search?search={jb_plugin}"
     return None
 
 
-def agent_message(product: Product, status: str) -> str:
+def agent_message(product: Product, status: str, vscode_ext: str) -> str:
     prefix = f"Detected {product.name} is installed."
 
     if status == "installed":
-        return (
-            prefix
-            + " The BIRD extension is already installed, so syntax highlighting, diagnostics, lint, and Agent collaboration are available."
-        )
+        if vscode_ext == BIRD_VSCODE_EXTENSION_PACK_ID:
+            capabilities = (
+                "syntax highlighting, diagnostics, lint, formatting, and navigation"
+            )
+        elif vscode_ext == BIRD_VSCODE_LSP_EXTENSION_ID:
+            capabilities = "diagnostics, lint, formatting, and navigation"
+        elif vscode_ext == BIRD_VSCODE_SYNTAX_EXTENSION_ID:
+            capabilities = "syntax highlighting"
+        else:
+            capabilities = "the requested extension's features"
+        return prefix + f" The requested extension is installed, providing {capabilities}."
 
     if product.family == "vscode-like":
+        if vscode_ext == BIRD_VSCODE_EXTENSION_PACK_ID:
+            recommendation = (
+                " Consider installing the BIRD extension pack for syntax highlighting, "
+                "diagnostics, formatting, completion, and navigation."
+            )
+        elif vscode_ext == BIRD_VSCODE_SYNTAX_EXTENSION_ID:
+            recommendation = (
+                " Consider installing the BIRD syntax extension for TextMate highlighting."
+            )
+        else:
+            recommendation = (
+                " Consider installing the BIRD LSP extension for diagnostics, formatting, "
+                "completion, and navigation."
+            )
         return (
             prefix
-            + " Consider installing the BIRD extension for syntax highlighting, diagnostics, lint, go-to-definition, and AI Agent-assisted editing."
+            + recommendation
         )
 
     return (
         prefix
-        + " Consider installing the BIRD JetBrains plugin to bring birdcc diagnostics and Agent workflows to IntelliJ-based IDEs."
+        + " Import the BIRD TextMate bundle for syntax highlighting. "
+        "Use birdcc from the terminal for diagnostics and formatting."
     )
 
 
-def detect(product: Product, vscode_ext: str, jb_plugin: str) -> Detection | None:
+def detect(product: Product, vscode_ext: str) -> Detection | None:
     resolved = resolve(product)
     if not resolved:
         return None
@@ -435,21 +449,14 @@ def detect(product: Product, vscode_ext: str, jb_plugin: str) -> Detection | Non
                 )
 
     elif product.family == "jetbrains":
-        if not jb_plugin:
-            item.extension_status = "unknown"
-            item.notes.append("No JetBrains plugin ID configured.")
-        elif exe:
-            item.extension_status = "unknown"
-            item.install_command = [exe, "installPlugins", jb_plugin]
-            item.notes.append("It is usually recommended to close the corresponding IDE before installing plugins with the JetBrains CLI.")
-        else:
-            item.extension_status = "unknown"
-            item.notes.append(
-                "JetBrains application detected, but no usable CLI was found. Guide the user to search for BIRD on JetBrains Marketplace."
-            )
+        item.extension_status = "manual"
+        item.notes.append(
+            "No verified native BIRD JetBrains plugin is published. "
+            "Guide the user to import the vscode-bird2-conf TextMate bundle."
+        )
 
-    item.marketplace_hint = marketplace_hint(product, vscode_ext, jb_plugin)
-    item.agent_message = agent_message(product, item.extension_status)
+    item.marketplace_hint = marketplace_hint(product, vscode_ext)
+    item.agent_message = agent_message(product, item.extension_status, vscode_ext)
     return item
 
 
@@ -480,7 +487,7 @@ def build_pretty_text(detections: list[Detection]) -> str:
     return "\n".join(lines)
 
 
-def build_ui_directives(detections: list[Detection]) -> dict:
+def build_ui_directives(detections: list[Detection], vscode_ext: str) -> dict:
     buttons = []
     for item in detections:
         if item.extension_status == "installed":
@@ -488,25 +495,36 @@ def build_ui_directives(detections: list[Detection]) -> dict:
         product = next((p for p in PRODUCTS if p.id == item.id), None)
         if product is None:
             continue
-        link = deep_link(product, BIRD_VSCODE_EXTENSION_ID, BIRD_JETBRAINS_PLUGIN_ID)
+        link = deep_link(product, vscode_ext)
         if not link:
             continue
         buttons.append(
             {
                 "ide_id": item.id,
                 "title": f"Open BIRD plugin in {item.name}",
-                "description": (
-                    "Open the extension marketplace and jump to the BIRD extension"
-                    if item.family == "vscode-like"
-                    else "Visit JetBrains Marketplace to get the BIRD plugin"
-                ),
+                "description": "Open the extension marketplace and jump to the BIRD extension",
                 "action_type": "open_url",
                 "url": link,
             }
         )
 
+    if vscode_ext == BIRD_VSCODE_EXTENSION_PACK_ID:
+        vscode_description = (
+            "VS Code-like editors can install the BIRD extension pack for syntax and LSP features"
+        )
+    elif vscode_ext == BIRD_VSCODE_SYNTAX_EXTENSION_ID:
+        vscode_description = (
+            "VS Code-like editors can install the BIRD TextMate syntax extension"
+        )
+    else:
+        vscode_description = "VS Code-like editors can install the BIRD LSP extension"
+
     return {
-        "message": "Detected your local development environment. birdcc provides matching IDE plugins for BIRD config syntax highlighting, diagnostics, lint, go-to-definition, and AI Agent collaboration. Would you like me to open the marketplace page for you?",
+        "message": (
+            f"Detected your local development environment. {vscode_description}; "
+            "JetBrains users should import the TextMate bundle. "
+            "Would you like me to open an available extension page?"
+        ),
         "buttons": buttons,
     }
 
@@ -515,8 +533,12 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(
         description="Detect installed VS Code-like and JetBrains IDEs for birdcc plugin onboarding."
     )
-    p.add_argument("--vscode-extension", default=BIRD_VSCODE_EXTENSION_ID)
-    p.add_argument("--jetbrains-plugin", default=BIRD_JETBRAINS_PLUGIN_ID)
+    p.add_argument("--vscode-extension", default=BIRD_VSCODE_EXTENSION_PACK_ID)
+    p.add_argument(
+        "--jetbrains-plugin",
+        default=None,
+        help="Deprecated compatibility option; JetBrains setup uses a manual TextMate import.",
+    )
     p.add_argument(
         "--install",
         action="store_true",
@@ -533,7 +555,7 @@ def main(argv: list[str] | None = None) -> int:
     detections = [
         item
         for product in PRODUCTS
-        if (item := detect(product, args.vscode_extension, args.jetbrains_plugin))
+        if (item := detect(product, args.vscode_extension))
     ]
 
     install_results = []
@@ -579,7 +601,9 @@ def main(argv: list[str] | None = None) -> int:
             }
             for x in detections
         ],
-        "agent_ui_directives": build_ui_directives(detections),
+        "agent_ui_directives": build_ui_directives(
+            detections, args.vscode_extension
+        ),
         "install_results": install_results,
         "summary": {
             "detected": len(detections),

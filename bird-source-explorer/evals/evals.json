@@ -1,14 +1,15 @@
 {
+  "skill_name": "bird-source-explorer",
   "evals": [
     {
-      "id": "bird-source-explorer-001",
-      "name": "BGP attribute implementation",
-      "prompt": "How does BIRD implement the BGP LOCAL_PREF attribute?",
-      "expected_output": "Cites proto/bgp/attr.c and explains the attribute encoding/decoding path.",
+      "id": 1,
+      "name": "bgp-local-pref-trace",
+      "prompt": "Trace how BIRD 2 parses, stores, and serializes BGP LOCAL_PREF from source.",
+      "expected_output": "Pins a BIRD 2 revision and follows config/attribute registration through proto/bgp/attrs.c and packet handling, with tests if present.",
       "assertions": [
         {
           "type": "contains",
-          "value": "proto/bgp/attr.c"
+          "value": "proto/bgp/attrs.c"
         },
         {
           "type": "contains",
@@ -17,18 +18,34 @@
       ]
     },
     {
-      "id": "bird-source-explorer-002",
-      "name": "Filter function location",
-      "prompt": "Where is the bgp_path.prepend filter function implemented?",
-      "expected_output": "Points to filter/f-inst.c or equivalent and mentions the prepend function.",
+      "id": 2,
+      "name": "filter-prepend-path",
+      "prompt": "Where does bgp_path.prepend travel from parser grammar to runtime execution?",
+      "expected_output": "Traces the grammar and instruction/runtime implementation instead of naming only one file.",
       "assertions": [
         {
           "type": "contains",
-          "value": "filter/"
+          "value": "filter/config.Y"
         },
         {
           "type": "contains",
-          "value": "prepend"
+          "value": "filter/f-inst.c"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "version-comparison",
+      "prompt": "Compare a BIRD3-only BGP option with BIRD2 and prove the difference.",
+      "expected_output": "Uses two matching source revisions, identifies registration and runtime paths in each, and distinguishes evidence from inference.",
+      "assertions": [
+        {
+          "type": "contains",
+          "value": "BIRD 2"
+        },
+        {
+          "type": "contains",
+          "value": "BIRD 3"
         }
       ]
     }

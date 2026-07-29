@@ -1,9 +1,8 @@
 interface:
   display_name: 'BIRD Source Explorer'
-  short_description: 'Explore the BIRD routing daemon C source code to answer implementation-level questions.'
-  icon_small: ''
-  icon_large: ''
+  short_description: 'Trace BIRD behavior through exact source revisions.'
   brand_color: '#10B981'
+  default_prompt: 'Use $bird-source-explorer to trace this behavior through BIRD source.'
 
 policy:
   allow_implicit_invocation: true

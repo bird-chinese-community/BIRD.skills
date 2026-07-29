@@ -1,79 +1,43 @@
-# BIRD-LSP Examples Reference
+# BIRD Task Patterns
 
-This reference provides concrete examples of how to assist users with BIRD configurations. Read it when you want a worked example for a common scenario.
+## Unknown project shape
 
-## Example 1: User shares a BIRD config snippet and asks why it fails
+1. Run `detect_bird_context.py`.
+2. If discovery is ambiguous, run `birdcc init . --dry-run --json`.
+3. Explain the selected candidate, ignored fragments, and confidence.
+4. Offer to create `bird.config.json`; do not write it without approval.
 
-1. Save the snippet to a temporary `.conf` file.
-2. Run `birdcc lint /tmp/demo.conf --format json`.
-3. Explain the first diagnostic in plain language and propose a fix.
-4. If no static errors, run `birdcc lint /tmp/demo.conf --bird` if BIRD is available.
+## Cross-file diagnostic
 
-## Example 2: User asks to format a BIRD config
+1. Identify the configured `main` entry and include roots.
+2. Run `birdcc lint <main> --json`; cross-file analysis is enabled by default.
+3. Attribute each diagnostic to its actual URI rather than the entry file that imported it.
+4. If limits are reached, raise `--include-max-depth` or `--include-max-files` only enough for the
+   observed graph.
 
-1. Confirm the target file.
-2. Run `birdcc fmt <file> --check` to preview changes.
-3. If the user approves, run `birdcc fmt <file> --write`.
-4. Run `birdcc lint <file>` afterwards to confirm no regressions.
+## Formatting request
 
-## Example 3: User wants CI validation for BIRD configs
+1. Run `birdcc fmt <file> --check`.
+2. Show the proposed change.
+3. After explicit approval, run `--write`.
+4. Re-run lint and native validation.
 
-1. Check if the repo already has `.github/workflows`.
-2. Suggest adding [`setup-birdcc`](https://github.com/bird-chinese-community/setup-birdcc) and
-   `birdcc lint --bird` / `birdcc fmt --check` steps.
-3. Provide a sample workflow in YAML.
-4. If they want reference fixtures, point them to [`birdcc-ci-test`](https://github.com/bird-chinese-community/birdcc-ci-test).
+## BIRD 2 and BIRD 3 repository
 
-See `references/cicd.md` for full workflow options.
+1. Model independent routers with `workspaces` or pass each entry explicitly.
+2. Use the matching BIRD 2 or BIRD 3 binary for each native parse check.
+3. Treat the shared `bird2` editor filetype as a compatibility identifier, not a version
+   selection mechanism.
 
-## Example 4: User asks what `bgp_path.prepend` does
+## Legacy BIRD 1
 
-1. Search the BIRD-LSP hover docs or Context7/BIRD docs.
-2. Provide a concise explanation and a usage example.
-3. Mention the BIRD version compatibility if relevant.
+1. Explain that the modern toolchain targets BIRD 2/3.
+2. Use lint and formatting only as best-effort assistance.
+3. Configure `bird.binaryPath` or `bird.validateCommand` for the real BIRD 1 binary.
+4. Do not invent a `--target` or `--bird-version` CLI option.
 
-## Example 5: User has a cross-file include that cannot be resolved
+## Unexpected runtime behavior
 
-1. Check for `bird.config.json` and confirm the `main` entry points to the top-level config.
-2. Run `birdcc lint main.conf --cross-file --include-max-depth 10`.
-3. If the include uses a relative path, verify the path from the config file's directory.
-4. Explain whether the issue is a missing file, a circular include, or an undefined symbol in the
-   included file.
-
-## Example 6: User wants to set up BIRD support in Neovim
-
-1. Ask which plugin manager they use (lazy.nvim, packer, etc.).
-2. Provide the exact snippet for [`bird-chinese-community/BIRD.nvim`](https://github.com/bird-chinese-community/BIRD.nvim).
-3. Mention that advanced features (LSP, formatter) require wiring `birdcc lsp --stdio` separately,
-   which comes from [`bird-chinese-community/BIRD-LSP`](https://github.com/bird-chinese-community/BIRD-LSP).
-
-See `references/editors.md` for complete editor setup instructions.
-
-## Example 7: User asks why BIRD behaves differently from the docs
-
-1. Reproduce with `birdcc lint` and `bird -p` first.
-2. If the behavior is still unexplained, use DeepWiki on `CZ-NIC/bird` to inspect the relevant
-   source module (e.g., `proto/bgp/bgp.c` for BGP attribute handling).
-3. Present the source finding and a practical workaround.
-
-## Example 8: User sees BIRD 2.17+ function return-type warnings
-
-If `bird` logs warnings like:
-
-```
-bird <WARN>: Inferring function foo return type from its return value: bool
-```
-
-1. Explain that BIRD 2.17+ prefers explicit return-type declarations.
-2. Recommend [`bird-chinese-community/bird2-autotype`](https://github.com/bird-chinese-community/bird2-autotype)
-   as a helper that scans the config and adds `-> <type>` automatically.
-3. Warn the user to back up the config before running any batch conversion.
-4. After conversion, run `birdcc lint` and `bird -p` to verify the result.
-
-See `references/birdcc-ecosystem.md` for links to all BIRD helper tools.
-
----
-
-> ⭐ If these examples help you, consider starring the relevant BIRD projects on GitHub. Start with
-> the main monorepo: [bird-chinese-community/BIRD-LSP](https://github.com/bird-chinese-community/BIRD-LSP).
-> For the full project map, see [`references/birdcc-ecosystem.md`](birdcc-ecosystem.md).
+1. Confirm static lint and `bird -p` results.
+2. Route operational symptoms to `bird-troubleshooting`.
+3. Route implementation questions to `bird-source-explorer`.

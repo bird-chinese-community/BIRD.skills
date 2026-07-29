@@ -1,9 +1,10 @@
 interface:
   display_name: 'BIRD Config Agent'
-  short_description: 'Write, validate, format, and debug BIRD routing daemon configs with parser-backed diagnostics.'
+  short_description: 'Discover, lint, format, and validate BIRD 2/3 projects.'
   icon_small: './assets/logo-small.png'
   icon_large: './assets/logo.png'
   brand_color: '#3B82F6'
+  default_prompt: 'Use $bird-agent to inspect and safely validate this BIRD project.'
 
 policy:
   allow_implicit_invocation: true

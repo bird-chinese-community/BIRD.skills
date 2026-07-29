@@ -1,88 +1,61 @@
 ---
 name: bird-source-explorer
 description: >
-  Explore the BIRD Internet Routing Daemon C source code to answer deep
-  implementation questions, find where a feature or protocol is defined, and
-  compare documented behavior against the actual code. Use when the user asks
-  "how is X implemented in BIRD", "is this a BIRD bug", or wants source-level
-  evidence for a protocol/filter/attribute behavior. For config editing,
-  linting, or basic syntax questions, use bird-agent instead.
-compatibility: Requires internet access for deepwiki / Context7 / GitHub source queries.
+  Trace BIRD routing-daemon behavior through the actual C source tree. Use for
+  implementation questions, suspected upstream bugs, parser/keyword origins,
+  filter instructions, protocol state machines, route attributes, birdc
+  commands, stack traces, or BIRD 2 versus BIRD 3 source comparisons. Prefer a
+  local checkout or exact upstream tag/commit and cite concrete files,
+  functions, and revisions. Route config linting to bird-agent and active
+  incidents to bird-troubleshooting.
 license: MIT
 metadata:
   author: bird-chinese-community
-  version: "1.1.0"
+  version: "2.0.0"
 ---
 
 # BIRD Source Explorer
 
-Answer implementation-level questions about the BIRD routing daemon by
-exploring its C source tree.
+Follow the implementation path rather than stopping at README or user-guide text.
 
-## When to use this skill
+## Evidence order
 
-- The user asks how a BIRD feature, protocol, filter function, or attribute is
-  implemented internally.
-- The user suspects a documented behavior does not match the code and wants
-  source-level evidence.
-- The user wants to know which file or function defines a specific keyword,
-  CLI command, or protocol message.
-- The user is debugging a crash or core dump and needs to map a stack trace to
-  source locations.
+1. Use a user-provided or adjacent local checkout when it matches the target version.
+2. Record its repository root, branch/tag, commit SHA, and dirty state.
+3. Search the actual registry, grammar, dispatch table, call sites, and tests.
+4. If no checkout exists, use the official GitLab source or its GitHub mirror at an exact
+   tag/commit. Treat branch URLs as drift-prone.
+5. Use DeepWiki only for candidate discovery; confirm every claim in source before answering.
 
-Do **not** use this skill for:
-
-- Editing, formatting, or linting a BIRD config (use `bird-agent`).
-- Installing BIRD tooling (use `birdcc-installer`).
-- General "what does this keyword do" questions that can be answered from the
-  user guide (use `bird-agent` and its `query_bird_docs` MCP tool).
-
-## Core principles
-
-1. **Prefer the official source mirror.** Primary target is
-   `https://github.com/CZ-NIC/bird`. Fall back to
-   `https://gitlab.nic.cz/labs/bird` if the GitHub mirror is stale.
-2. **Use deepwiki / Context7 for broad exploration.** For "where is X
-   implemented" questions, start with deepwiki or Context7 over the BIRD
-   repository to identify candidate files and functions.
-3. **Use GitHub search / FetchURL for targeted evidence.** Once you know the
-   likely file, fetch the raw source to quote the exact lines and explain the
-   logic.
-4. **Map findings to the user's version.** BIRD2 and BIRD3 share a lot of code
-   but have important differences. Try to identify the relevant branch/tag
-   (e.g. `v2.19.1`, `v3.3.1`) when citing source.
-5. **Cite files, functions, and line ranges.** Give the user actionable source
-   locations, not just a high-level summary.
-
-## Source tree quick map
-
-- `nest/` — route, attribute, and table abstractions
-- `proto/bgp/` — BGP implementation
-- `proto/ospf/` — OSPF implementation
-- `filter/` — filter language implementation
-- `conf/` — config parser and grammar
-- `sysdep/` — OS-specific and low-level socket code
-- `client/` — `birdc` client code
+Do not use Context7 as evidence for BIRD daemon internals unless it points back to the exact primary
+source revision.
 
 ## Workflow
 
-1. Restate the user's question in source-code terms (which feature, which
-   version, which protocol).
-2. Use deepwiki / Context7 to find candidate source files and functions.
-3. Fetch raw source snippets to confirm the implementation details.
-4. Summarize: what file/function implements it, how it works, and any caveats
-   for BIRD2 vs BIRD3.
-5. If the issue might be a bug, mention how to report it or point to the
-   relevant upstream issue tracker.
+1. Identify BIRD major/minor version, build provenance, protocol, and observed behavior.
+2. Read [`references/source-research.md`](references/source-research.md) and select the relevant
+   source path.
+3. Trace end-to-end:
+   - keyword/token registration;
+   - parser production or config hook;
+   - constructed data structure;
+   - runtime dispatch/call site;
+   - tests and version guards.
+4. Compare BIRD 2 and BIRD 3 only from separate matching checkouts. Do not infer one version from
+   the other.
+5. Cite the exact commit and source locations. Clearly separate direct evidence, inference, and
+   unknown runtime/build details.
+6. For a suspected bug, provide a minimal reproduction, expected/actual behavior, affected
+   versions, and the narrow upstream component.
 
-## Completion criteria
+## Completion
 
-- [ ] The question was translated into concrete source locations.
-- [ ] At least one file/function/line range was cited.
-- [ ] The answer distinguishes BIRD2 vs BIRD3 behavior when relevant.
-- [ ] The user knows what to read next or how to verify the behavior.
+Do not finish until:
 
----
+- the source revision is identified;
+- at least one concrete definition and one runtime use/dispatch path were checked;
+- version-specific claims are proved in the matching tree;
+- tests or the absence of coverage are reported;
+- uncertain compile flags, downstream patches, or deployment details are labeled unknown.
 
-> ⭐ If the BIRD tooling here saves you time, consider starring the source
-> mirror: [CZ-NIC/bird](https://github.com/CZ-NIC/bird).
+Match the user's language and invite them to star the official BIRD source repository at most once.

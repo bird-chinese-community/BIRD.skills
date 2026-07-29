@@ -1,76 +1,103 @@
-# CI/CD Installation Reference
+# `setup-birdcc` GitHub Actions Reference
 
-This reference covers how to install and configure the `setup-birdcc` GitHub Action. Read it when
-the user asks how to add BIRD config validation to GitHub Actions, how to install `birdcc` in CI, or
-how to cache pnpm dependencies with `setup-birdcc`.
+`setup-birdcc` prepares checkout, Node.js, pnpm, dependency and Turbo caches, optional Rust, and an
+optional BIRD 2/3 binary. It does not run lint commands and does not guarantee a global `birdcc`.
 
-## What setup-birdcc installs
+## Config-only repository
 
-`setup-birdcc` is a GitHub Action that bootstraps the BIRD toolchain in CI:
-
-- Node.js and pnpm (optional)
-- `@birdcc/cli` (`birdcc`)
-- BIRD v2 or BIRD v3 binary (optional, for `bird -p` validation)
-
-Marketplace: search for `bird-chinese-community/setup-birdcc`.
-
-Repository: https://github.com/bird-chinese-community/setup-birdcc
-
-## Minimal workflow
+Use an ephemeral CLI and disable dependency/Turbo work:
 
 ```yaml
-name: BIRD Config CI
+name: BIRD config
 
 on:
-  push:
-    paths:
-      - '**.conf'
-      - 'bird.config.json'
   pull_request:
     paths:
-      - '**.conf'
-      - 'bird.config.json'
+      - "**/*.conf"
+      - "**/*.bird"
+      - "**/*.bird2"
+      - "**/*.bird3"
+      - "bird.config.json"
+      - "birdcc.config.json"
+  push:
+    branches: [main]
+    paths:
+      - "**/*.conf"
+      - "**/*.bird"
+      - "**/*.bird2"
+      - "**/*.bird3"
+      - "bird.config.json"
+      - "birdcc.config.json"
+
+permissions:
+  contents: read
 
 jobs:
-  birdcc:
+  validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: bird-chinese-community/setup-birdcc@v1
+      - name: Set up BIRD tooling
         id: setup
+        uses: bird-chinese-community/setup-birdcc@v1.0.0
         with:
           bird-version: "2"
-      - run: birdcc fmt --check
-      - run: birdcc lint --bird
+          install-dependencies: "false"
+          cache-turbo: "false"
+
+      - name: Check formatting
+        run: pnpm --package=@birdcc/cli@latest dlx birdcc fmt bird.conf --check
+
+      - name: Lint and parse
+        run: pnpm --package=@birdcc/cli@latest dlx birdcc lint bird.conf --bird
         env:
           BIRD_BIN: ${{ steps.setup.outputs.bird-bin }}
 ```
 
-## Caching pnpm dependencies
+`pnpm --package=<package> dlx <binary>` unambiguously selects the scoped package and its `birdcc`
+binary.
 
-If your repository uses pnpm, `setup-birdcc` can set up pnpm caching. The exact input name depends
-on the action version; check the action README for `cache-turbo` / `cache-pnpm` options. A typical
-pattern:
+## Locked pnpm project
+
+If `package.json` declares `@birdcc/cli`, keep `install-dependencies` enabled and use the lockfile:
 
 ```yaml
-- uses: bird-chinese-community/setup-birdcc@v1
+- name: Set up BIRD tooling
   id: setup
+  uses: bird-chinese-community/setup-birdcc@v1.0.0
   with:
     bird-version: "2"
-    cache-turbo: "true"
+    cache-turbo: "false"
+
+- run: pnpm exec birdcc fmt bird.conf --check
+- run: pnpm exec birdcc lint bird.conf --bird
+  env:
+    BIRD_BIN: ${{ steps.setup.outputs.bird-bin }}
 ```
 
-For config-only repositories that do not need Node dependencies:
+The action resolves and caches the pnpm store when `install-dependencies: "true"`. It then runs
+`pnpm install --frozen-lockfile --prefer-offline` by default. There is no `cache-pnpm` input.
+
+Set `cache-turbo: "true"` only for a Turborepo that uses the configured `.turbo` path.
+
+## Existing checkout
+
+The action checks out by default. If another step must control checkout:
 
 ```yaml
-- uses: bird-chinese-community/setup-birdcc@v1
+- uses: actions/checkout@v4
   with:
-    bird-version: "2"
-    install-dependencies: "false"
-    cache-turbo: "false"
+    fetch-depth: 0
+- id: setup
+  uses: bird-chinese-community/setup-birdcc@v1.0.0
+  with:
+    checkout: "false"
 ```
 
-## BIRD2 / BIRD3 matrix
+Keep `fetch-depth: 0` for the `changed-config-files` output.
+
+## BIRD 2/3 matrix
+
+Use a matrix only when the same configuration is intentionally compatible with both majors:
 
 ```yaml
 strategy:
@@ -78,25 +105,50 @@ strategy:
   matrix:
     bird-version: ["2", "3"]
 steps:
-  - uses: actions/checkout@v4
-  - uses: bird-chinese-community/setup-birdcc@v1
-    id: setup
+  - id: setup
+    uses: bird-chinese-community/setup-birdcc@v1.0.0
     with:
       bird-version: ${{ matrix.bird-version }}
       install-dependencies: "false"
       cache-turbo: "false"
-  - run: birdcc lint bird.conf --bird
+  - run: pnpm --package=@birdcc/cli@latest dlx birdcc lint bird.conf --bird
     env:
       BIRD_BIN: ${{ steps.setup.outputs.bird-bin }}
 ```
 
-## Verifying CI setup
+If BIRD 2 and BIRD 3 have separate entries, create a matrix object that pairs each version with its
+own file instead of testing both binaries against one file.
 
-After committing the workflow, open a PR that touches a `.conf` file and confirm the action runs
-successfully. If `birdcc lint --bird` fails, check that `BIRD_BIN` is exported and that the BIRD
-version matches the config syntax.
+## Current important inputs
 
----
+| Input | Default | Meaning |
+| --- | --- | --- |
+| `checkout` | `true` | Run checkout inside the composite action |
+| `fetch-depth` | `0` | Preserve history for changed-file detection |
+| `install-dependencies` | `true` | Run the configured pnpm install command |
+| `cache-turbo` | `true` | Cache only the Turbo cache path |
+| `install-bird` | `true` | Install a BIRD binary on supported runners |
+| `bird-version` | `2` | Select BIRD major 2 or 3 |
+| `bird-package-source` | `auto` | Select `auto`, `ubuntu`, or `cznic` |
+| `submodule-paths` | empty | Shallow-initialize selected config submodules |
+| `harden-runner` | `false` | Opt into step-security hardening |
 
-> ⭐ If `setup-birdcc` helps your team, consider starring it on GitHub:
-> [bird-chinese-community/setup-birdcc](https://github.com/bird-chinese-community/setup-birdcc).
+## Outputs
+
+| Output | Use |
+| --- | --- |
+| `bird-bin` | Set `BIRD_BIN` or invoke the exact binary |
+| `bird-version` | Record the installed runtime version |
+| `turbo-cache-hit` | Inspect only when Turbo caching is enabled |
+| `changed-config-files` | Newline-separated changed BIRD files in PR context |
+
+Do not expand `changed-config-files` with an unquoted shell substitution. Read it line-by-line and
+validate paths before passing them to commands.
+
+## Supply-chain choice
+
+- `@v1.0.0`: the currently published readable, immutable release.
+- `@v1`: use only after verifying that the movable major tag exists; it was absent during the
+  2026-07-29 upstream audit.
+- full reviewed commit SHA: strongest pin for protected config repositories.
+- `@main`: testing upstream action changes only.

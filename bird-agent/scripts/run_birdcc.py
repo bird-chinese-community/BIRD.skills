@@ -81,7 +81,7 @@ def build_command(args: argparse.Namespace) -> list[str]:
         if args.bird:
             cmd.append("--bird")
         if args.validate_command:
-            if _VALIDATE_COMMAND_RE.search(args.validate_command):
+            if _VALIDATE_COMMAND_RE.fullmatch(args.validate_command) is None:
                 raise ValueError(
                     "--validate-command must contain {file} and only safe command characters"
                 )

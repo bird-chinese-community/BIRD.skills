@@ -1,103 +1,67 @@
-# CLI Installation Reference
+# `birdcc` CLI Installation
 
-This reference covers how to install the `@birdcc/cli` (`birdcc`) command-line toolkit. Read it when
-the user asks how to install birdcc, run lint/format/validate from the terminal, or integrate the
-CLI into a non-Node project.
+`@birdcc/cli` exposes the `birdcc` binary. Prefer a project-local or ephemeral install when the
+user does not need a global command.
 
-## Install options
-
-### Option A: global install with npm / pnpm / yarn
-
-```bash
-# npm
-npm install -g @birdcc/cli@latest
-
-# pnpm
-pnpm add -g @birdcc/cli@latest
-
-# yarn
-yarn global add @birdcc/cli@latest
-
-# bun
-bun add -g @birdcc/cli@latest
-```
-
-### Option B: use npx without installing
+## Ephemeral
 
 ```bash
 npx -y @birdcc/cli@latest --help
-npx -y @birdcc/cli@latest lint bird.conf
+pnpm --package=@birdcc/cli@latest dlx birdcc --help
 ```
 
-### Option C: local dev dependency
+For pnpm, `--package` selects the package and `birdcc` names its executable. Do not insert a second
+`birdcc` argument after `pnpm dlx @birdcc/cli@latest`.
+
+## Project-local
+
+Use the repository's existing package manager and lockfile:
 
 ```bash
-# pnpm
 pnpm add -D @birdcc/cli@latest
+pnpm exec birdcc --help
+```
 
-# npm
+Equivalent npm:
+
+```bash
 npm install -D @birdcc/cli@latest
-
-# yarn
-yarn add -D @birdcc/cli@latest
+npx birdcc --help
 ```
 
-After adding locally, run via package scripts or `pnpm exec birdcc` / `npx birdcc`.
+## Global
 
-### Option D: from the BIRD-LSP monorepo
-
-If the user is inside the BIRD-LSP repository:
+Use only when the user wants a machine-wide command:
 
 ```bash
-pnpm --filter @birdcc/cli build
-packages/@birdcc/cli/dist/cli.js --help
-```
-
-Or use the workspace binary if configured:
-
-```bash
-pnpm --filter @birdcc/cli exec birdcc --help
-```
-
-## Verify the installation
-
-```bash
-birdcc --version
+npm install -g @birdcc/cli@latest
 birdcc --help
 ```
 
-## Quick commands to try
+pnpm and Bun global forms are also supported when their global binary directory is configured:
 
 ```bash
-# Lint a config
-birdcc lint bird.conf
+pnpm add -g @birdcc/cli@latest
+bun add -g @birdcc/cli@latest
+```
 
-# Check formatting
+## Verify
+
+```bash
+birdcc --help
+birdcc init . --dry-run --json
+birdcc lint bird.conf --json
 birdcc fmt bird.conf --check
-
-# Validate with the BIRD daemon
-birdcc lint bird.conf --bird
-
-# Start the LSP server (stdio)
 birdcc lsp --stdio
 ```
 
-## Updating
+`birdcc init --dry-run` is the read-only project detector. `birdcc init --write` creates
+`bird.config.json` and requires approval.
 
-```bash
-npm update -g @birdcc/cli@latest
+The current CLI does not expose a reliable `birdcc --version` output. When the exact installed
+version matters, inspect the package manager's installed metadata, such as
+`npm list -g @birdcc/cli --depth=0`, rather than treating empty `--version` output as a broken
+installation.
 
-# or pnpm
-pnpm update -g @birdcc/cli@latest
-
-# or yarn
-yarn global upgrade @birdcc/cli@latest
-
-# or bun
-bun upgrade -g @birdcc/cli@latest
-```
-
----
-
-> ⭐ If `birdcc` helps you, consider starring the main monorepo:
-> [bird-chinese-community/BIRD-LSP](https://github.com/bird-chinese-community/BIRD-LSP).
+The toolchain targets BIRD 2 and BIRD 3. Treat BIRD 1 as best-effort and validate it with the
+actual legacy binary.

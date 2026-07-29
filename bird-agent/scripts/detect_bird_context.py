@@ -16,6 +16,8 @@ import sys
 from pathlib import Path
 
 VERSION_RE = re.compile(r"^bird(\d+|6)?\.conf$")
+CONFIG_FILE_NAMES = ("bird.config.json", "birdcc.config.json")
+CONFIG_SUFFIXES = (".conf", ".bird", ".bird2", ".bird3")
 
 # Do not read files larger than this when sampling for BIRD keywords.
 MAX_SAMPLE_BYTES = 10 * 1024 * 1024
@@ -26,6 +28,8 @@ SAMPLE_BYTES = 2048
 
 def version_from_filename(path: Path) -> str | None:
     """Infer BIRD version from a config filename."""
+    if path.suffix in {".bird2", ".bird3"}:
+        return path.suffix.removeprefix(".bird")
     match = VERSION_RE.search(path.name)
     if not match:
         return None
@@ -50,11 +54,13 @@ def find_bird_configs(root: Path, max_depth: int = 3) -> list[dict[str, object]]
     seen: set[Path] = set()
 
     for depth in range(max_depth + 1):
-        pattern = "*/" * depth + "*.conf"
+        pattern = "*/" * depth + "*"
         for path in sorted(root.glob(pattern)):
             if path in seen:
                 continue
             seen.add(path)
+            if not path.name.endswith(CONFIG_SUFFIXES):
+                continue
             if not path.is_file():
                 continue
             if path.name in {"nginx.conf", "haproxy.conf", "my.cnf"}:
@@ -90,12 +96,38 @@ def find_bird_configs(root: Path, max_depth: int = 3) -> list[dict[str, object]]
     return configs
 
 
-def find_bird_config_json(root: Path) -> str | None:
-    """Find bird.config.json, bird2.config.json, or bird3.config.json near the root."""
-    for name in ("bird.config.json", "bird2.config.json", "bird3.config.json"):
+def find_bird_project_config(root: Path) -> dict[str, object] | None:
+    """Find the preferred project config or its backwards-compatible alias."""
+    for name in CONFIG_FILE_NAMES:
         candidate = root / name
         if candidate.is_file() and _is_within_root(candidate, root):
-            return str(candidate.relative_to(root))
+            return {
+                "path": str(candidate.relative_to(root)),
+                "preferred": name == "bird.config.json",
+                "compatibility_alias": name == "birdcc.config.json",
+            }
+    return None
+
+
+def birdcc_package_version(executable: str) -> str | None:
+    """Read the package version near a resolved birdcc Node.js entry point."""
+    try:
+        resolved = Path(executable).resolve(strict=True)
+    except OSError:
+        return None
+
+    for parent in (resolved.parent, *list(resolved.parents)[:6]):
+        package_json = parent / "package.json"
+        if not package_json.is_file():
+            continue
+        try:
+            package = json.loads(package_json.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if package.get("name") == "@birdcc/cli" and isinstance(
+            package.get("version"), str
+        ):
+            return package["version"]
     return None
 
 
@@ -104,19 +136,64 @@ def birdcc_info() -> dict[str, object]:
     executable = shutil.which("birdcc")
     if not executable:
         return {"available": False, "version": None, "path": None}
+    version = birdcc_package_version(executable)
     try:
         result = subprocess.run(
-            [executable, "--version"],
+            [executable, "--help"],
             capture_output=True,
             text=True,
             check=False,
             timeout=10,
         )
-        output = result.stdout.strip() or result.stderr.strip()
-        version = output.splitlines()[0] if output else None
+        command_available = result.returncode == 0
     except (OSError, subprocess.TimeoutExpired):
-        version = None
-    return {"available": True, "version": version, "path": executable}
+        command_available = False
+    return {
+        "available": command_available,
+        "version": version,
+        "version_source": "package.json" if version else None,
+        "path": executable,
+    }
+
+
+def birdcc_project_detection(
+    root: Path, executable: str | None, max_depth: int
+) -> dict[str, object] | None:
+    """Run the CLI's authoritative entry-point detector without writing files."""
+    if not executable:
+        return None
+
+    try:
+        result = subprocess.run(
+            [
+                executable,
+                "init",
+                str(root),
+                "--dry-run",
+                "--json",
+                "--max-depth",
+                str(max_depth),
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=30,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+
+    output = result.stdout.strip()
+    try:
+        report = json.loads(output) if output else None
+    except json.JSONDecodeError:
+        report = None
+
+    return {
+        "command_supported": report is not None,
+        "returncode": result.returncode,
+        "report": report,
+        "stderr": result.stderr.strip() or None,
+    }
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -147,11 +224,17 @@ def main(argv: list[str] | None = None) -> int:
     if args.max_depth < 0:
         parser.error("--max-depth must be non-negative")
 
+    cli = birdcc_info()
     result = {
         "root": str(root),
-        "bird_config_json": find_bird_config_json(root),
+        "project_config": find_bird_project_config(root),
         "config_files": find_bird_configs(root, max_depth=args.max_depth),
-        "birdcc": birdcc_info(),
+        "birdcc": cli,
+        "birdcc_project_detection": birdcc_project_detection(
+            root,
+            cli["path"] if isinstance(cli["path"], str) else None,
+            args.max_depth,
+        ),
     }
 
     json.dump(result, sys.stdout, indent=2, ensure_ascii=False)

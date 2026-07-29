@@ -1,9 +1,8 @@
 interface:
   display_name: 'BIRD Troubleshooting'
-  short_description: 'Diagnose complex BIRD daemon problems by orchestrating config, source, and tooling diagnostics.'
-  icon_small: ''
-  icon_large: ''
+  short_description: 'Diagnose BIRD incidents across config, runtime, and source.'
   brand_color: '#F59E0B'
+  default_prompt: 'Use $bird-troubleshooting to diagnose this BIRD incident safely.'
 
 policy:
   allow_implicit_invocation: true

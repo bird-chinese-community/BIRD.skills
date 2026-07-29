@@ -1,40 +1,45 @@
-# BIRD Troubleshooting Workflow
+# Troubleshooting Layers
 
-## 1. Collect baseline
+## Baseline
 
 ```bash
 uv run scripts/collect_diagnostics.py --root .
 ```
 
-Output includes:
+The collector reports platform, `birdcc`, `bird`, and `birdc` versions, project config names, and
+bounded candidate config discovery. It does not contact the daemon or modify files.
 
-- `birdcc` path and version
-- `bird` path and version
-- Detected `bird*.conf` files under `--root`
+## Layer map
 
-## 2. Gather the symptom
+| Layer | Evidence | Typical cause |
+| --- | --- | --- |
+| Project discovery | `birdcc init --dry-run --json` | wrong entry, fragment selected, ambiguous workspace |
+| Static analysis | `birdcc lint --json` | parser, symbol, rule, or include-graph issue |
+| Native parse | matching `bird -p -c` | version mismatch, include environment, permissions, generated inputs |
+| Control socket | read-only `birdc show status/protocols/route` | daemon state, session, filter, or socket mismatch |
+| Logs/core | narrow timestamped excerpt/stack | runtime or environment failure |
+| Source | exact revision and call path | upstream bug or version-specific semantics |
 
-Ask the user for:
+Passing one layer does not prove the next.
 
-- Exact error message or log snippet
-- BIRD version
-- Relevant config snippet (redact secrets)
-- What they expected vs what happened
+## Symptom routes
 
-## 3. Route by symptom type
+- Cannot open config: verify the configured entry, working directory, containment, permissions,
+  and service-unit arguments.
+- Lint passes, parse fails: compare the `bird` major/minor version and the complete include
+  environment.
+- Parse passes, reload fails: preserve the reload error and compare live-state constraints; do not
+  restart as the first diagnostic step.
+- Routes missing: inspect protocol/channel state, import/export filters, table selection, and
+  relevant routes with read-only `birdc`.
+- Crash/assertion: identify binary build and symbols, capture a narrow backtrace, then use
+  `bird-source-explorer`.
 
-| Symptom | Primary skill | Action |
-| ------- | ------------- | ------ |
-| Syntax / lint error | `bird-agent` | Run `birdcc lint` and fix config |
-| Config passes but behavior wrong | `bird-agent` → `bird-source-explorer` | Check docs, then source |
-| Daemon crash / assertion | `bird-source-explorer` | Map trace to source |
-| Missing tooling | `birdcc-installer` | Install `birdcc` or `bird` |
-| CI/CD failure | `birdcc-cicd` | Review workflow |
+## Reporting
 
-## 4. Synthesize answer
+For each hypothesis provide:
 
-Present:
-
-1. Most likely cause with evidence.
-2. Alternative hypotheses.
-3. One concrete next step per hypothesis.
+1. supporting evidence;
+2. contradicting or missing evidence;
+3. one read-only falsifying check;
+4. risk and rollback needs for a future fix.

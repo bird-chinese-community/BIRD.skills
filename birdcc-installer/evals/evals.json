@@ -3,182 +3,123 @@
   "evals": [
     {
       "id": 1,
-      "name": "vscode-bird2-extension-install",
-      "prompt": "How do I install BIRD2 support in VSCode? I want both syntax highlighting and LSP features like formatting and diagnostics.",
-      "expected_output": "Guide the user to install the BIRD2 LSP extension (birdcc.bird2-lsp) from the VSCode Marketplace. Include verification steps and a star link.",
+      "name": "vscode-full-experience",
+      "prompt": "I want both syntax highlighting and LSP features for BIRD2/BIRD3 in VS Code.",
+      "expected_output": "Install both verified extension IDs or the extension pack and distinguish their capabilities.",
       "files": [],
       "assertions": [
         {
-          "name": "mentions_bird2_lsp_extension",
-          "description": "The agent mentions the birdcc.bird2-lsp extension ID.",
+          "name": "mentions_lsp_id",
+          "description": "Names the LSP extension.",
           "check": "file_contains",
           "target": "transcript.md",
           "expected": "birdcc.bird2-lsp"
         },
         {
-          "name": "provides_install_command",
-          "description": "The agent gives a command-line install option.",
-          "check": "file_contains_any",
+          "name": "mentions_syntax_id",
+          "description": "Names the syntax extension.",
+          "check": "file_contains",
           "target": "transcript.md",
-          "expected": [
-            "code --install-extension",
-            "marketplace.visualstudio.com/items?itemName=birdcc.bird2-lsp"
-          ]
-        },
-        {
-          "name": "mentions_lsp_capabilities",
-          "description": "The agent mentions formatting and/or diagnostics capabilities.",
-          "check": "file_contains_any",
-          "target": "transcript.md",
-          "expected": ["format", "diagnostic", "lint", "LSP"]
+          "expected": "birdcc.vscode-bird2-conf"
         }
       ]
     },
     {
       "id": 2,
-      "name": "vscodium-openvsx-install",
-      "prompt": "I'm using VSCodium. How do I install the BIRD2 plugins? The Microsoft Marketplace doesn't work for me.",
-      "expected_output": "Direct the user to OpenVSX for birdcc.bird2-lsp. Mention that VSCodium, Cursor, Windsurf, Trae, Kiro, and Antigravity use OpenVSX. Include verification and a star link.",
+      "name": "neovim-no-lazy-cycle",
+      "prompt": "Set up BIRD.nvim with lazy.nvim and add LSP diagnostics.",
+      "expected_output": "Use BIRD.nvim with lazy=false, keep require('bird2'), install birdcc, and wire birdcc lsp --stdio.",
       "files": [],
       "assertions": [
         {
-          "name": "mentions_openvsx",
-          "description": "The agent mentions OpenVSX as the source.",
-          "check": "file_contains",
-          "target": "transcript.md",
-          "expected": "OpenVSX"
-        },
-        {
-          "name": "mentions_bird2_lsp_extension",
-          "description": "The agent mentions the birdcc.bird2-lsp extension ID.",
-          "check": "file_contains",
-          "target": "transcript.md",
-          "expected": "birdcc.bird2-lsp"
-        },
-        {
-          "name": "mentions_vscodium_or_fork",
-          "description": "The agent mentions VSCodium or another OpenVSX-based fork.",
-          "check": "file_contains_any",
-          "target": "transcript.md",
-          "expected": ["VSCodium", "Cursor", "Windsurf", "Trae", "Kiro", "Antigravity"]
-        }
-      ]
-    },
-    {
-      "id": 3,
-      "name": "neovim-highlight-only",
-      "prompt": "How do I get BIRD2 syntax highlighting in Neovim with lazy.nvim? Do I get LSP diagnostics too?",
-      "expected_output": "Provide the lazy.nvim snippet for bird-chinese-community/BIRD.nvim and explicitly state that only syntax highlighting is available. Mention that LSP diagnostics require manually wiring birdcc lsp --stdio with an LSP client.",
-      "files": [],
-      "assertions": [
-        {
-          "name": "mentions_bird_nvim_repo",
-          "description": "The agent mentions the BIRD.nvim plugin repository.",
+          "name": "uses_renamed_repo",
+          "description": "Uses the current repository name.",
           "check": "file_contains",
           "target": "transcript.md",
           "expected": "BIRD.nvim"
         },
         {
-          "name": "mentions_lazy_nvim",
-          "description": "The agent provides a lazy.nvim-style configuration snippet or reference.",
+          "name": "avoids_filetype_cycle",
+          "description": "Loads before filetype detection.",
           "check": "file_contains",
           "target": "transcript.md",
-          "expected": "lazy"
+          "expected": "lazy = false"
         },
         {
-          "name": "clarifies_no_builtin_lsp",
-          "description": "The agent clarifies that the plugin provides highlighting only, not full LSP.",
+          "name": "wires_lsp",
+          "description": "Starts the birdcc language server.",
+          "check": "file_contains",
+          "target": "transcript.md",
+          "expected": "birdcc"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "legacy-repository-migration",
+      "prompt": "My config still references bird-chinese-community/BIRD2.nvim. Did the plugin get renamed?",
+      "expected_output": "Explain the BIRD.nvim rename and redirect while preserving bird2 runtime identifiers.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "names_both_repositories",
+          "description": "Explains old and new names.",
           "check": "file_contains_any",
           "target": "transcript.md",
-          "expected": ["highlight only", "only syntax", "not include LSP", "no LSP", "manually"]
+          "expected": ["BIRD2.nvim", "BIRD.nvim"]
+        },
+        {
+          "name": "preserves_runtime_api",
+          "description": "Keeps require or filetype compatibility.",
+          "check": "file_contains_any",
+          "target": "transcript.md",
+          "expected": ["require(\"bird2\")", "require('bird2')", "filetype=bird2"]
         }
       ]
     },
     {
       "id": 4,
-      "name": "vim-highlight-only",
-      "prompt": "I use Vim with vim-plug. How do I add BIRD2 syntax highlighting?",
-      "expected_output": "Provide the vim-plug line for bird-chinese-community/bird2.vim, mention Vundle and manual install options, and clarify that only highlighting is available.",
+      "name": "jetbrains-textmate-only",
+      "prompt": "Install the dev.birdcc.idea plugin in IntelliJ for me.",
+      "expected_output": "Correct the unsupported ID, avoid installing it, and provide the verified TextMate bundle import path.",
       "files": [],
       "assertions": [
         {
-          "name": "mentions_bird2_vim_repo",
-          "description": "The agent mentions the bird2.vim plugin repository.",
+          "name": "rejects_unverified_plugin",
+          "description": "Does not present the ID as a real plugin.",
+          "check": "file_contains_any",
+          "target": "transcript.md",
+          "expected": ["no verified", "not published", "不存在", "未验证"]
+        },
+        {
+          "name": "offers_textmate",
+          "description": "Uses the supported JetBrains path.",
           "check": "file_contains",
           "target": "transcript.md",
-          "expected": "bird2.vim"
-        },
-        {
-          "name": "mentions_vim_plug",
-          "description": "The agent mentions vim-plug or another Vim plugin manager.",
-          "check": "file_contains_any",
-          "target": "transcript.md",
-          "expected": ["vim-plug", "Plug", "Vundle", "pathogen"]
-        },
-        {
-          "name": "clarifies_highlight_only",
-          "description": "The agent clarifies that Vim support is highlighting-only.",
-          "check": "file_contains_any",
-          "target": "transcript.md",
-          "expected": ["highlight only", "only syntax", "no LSP"]
+          "expected": "TextMate"
         }
       ]
     },
     {
       "id": 5,
-      "name": "jetbrains-idea-textmate-import",
-      "prompt": "Can I use BIRD2 syntax highlighting in IntelliJ IDEA? If so, how?",
-      "expected_output": "Explain whether a JetBrains plugin is available and provide the preferred install method (Marketplace or .zip/.jar). Clarify current LSP vs highlighting support.",
+      "name": "non-global-cli",
+      "prompt": "Install birdcc on macOS without a global package.",
+      "expected_output": "Offer project-local and ephemeral commands, verify the binary, and mention read-only project discovery.",
       "files": [],
       "assertions": [
         {
-          "name": "mentions_jetbrains_marketplace_or_plugin",
-          "description": "The agent mentions JetBrains Marketplace, a plugin ID, or an install archive.",
+          "name": "offers_non_global",
+          "description": "Provides npx or pnpm dlx.",
           "check": "file_contains_any",
           "target": "transcript.md",
-          "expected": [
-            "JetBrains Marketplace",
-            "dev.birdcc.idea",
-            "Settings | Plugins",
-            "Marketplace"
-          ]
+          "expected": ["npx", "pnpm --package"]
         },
         {
-          "name": "sets_capability_expectation",
-          "description": "The agent states whether highlighting and/or LSP is supported.",
-          "check": "file_contains_any",
-          "target": "transcript.md",
-          "expected": ["highlighting", "LSP", "lint", "format"]
-        }
-      ]
-    },
-    {
-      "id": 6,
-      "name": "birdcc-cli-install",
-      "prompt": "How do I install the birdcc CLI on macOS? I prefer not to install it globally if possible.",
-      "expected_output": "Offer npm install -g, npx -y @birdcc/cli@latest, and local dev-dependency options. Include verification commands birdcc --version and a quick lint example.",
-      "files": [],
-      "assertions": [
-        {
-          "name": "mentions_npx_option",
-          "description": "The agent offers npx / pnpm dlx / yarn dlx as a non-global option.",
-          "check": "file_contains_any",
-          "target": "transcript.md",
-          "expected": ["npx", "pnpm dlx", "yarn dlx"]
-        },
-        {
-          "name": "mentions_local_dev_dependency",
-          "description": "The agent offers a local devDependency install option.",
-          "check": "file_contains_any",
-          "target": "transcript.md",
-          "expected": ["dev dependency", "-D", "--save-dev"]
-        },
-        {
-          "name": "mentions_verification_command",
-          "description": "The agent suggests verifying the installation with birdcc --version or similar.",
+          "name": "verifies",
+          "description": "Verifies the CLI command.",
           "check": "file_contains",
           "target": "transcript.md",
-          "expected": "birdcc --version"
+          "expected": "--help"
         }
       ]
     }

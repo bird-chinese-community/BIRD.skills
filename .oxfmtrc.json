@@ -15,6 +15,7 @@
     ".venv/",
     ".uv/",
     "docs/_build/",
+    "bird-agent/mcp/bird-docs-query-mcp/",
     "dist/",
     "build/",
     "*.md",

@@ -1,70 +1,43 @@
-# Offline / Enterprise Installation
+# Offline and Enterprise Installation
 
-This reference is a **fallback** for environments where the public marketplace is unavailable:
-air-gapped machines, enterprise networks, regions where Marketplace/OpenVSX is blocked, or when
-agent automation fails.
+Use this only when the normal registry route is unavailable.
 
-> **Default path is the official marketplace.** Only use this page when the standard route is not
-> viable.
+## VS Code-like editors
 
-## When to use offline installation
+Obtain approved VSIX artifacts from Marketplace, OpenVSX, a BIRD-LSP release, or the organization's
+artifact store. Keep the two capabilities distinct:
 
-- No internet access on the development machine.
-- Corporate firewall or proxy blocks `marketplace.visualstudio.com` / `open-vsx.org` /
-  `plugins.jetbrains.com`.
-- You run a private extension registry and need to install from it.
-- The IDE cannot register the `vscode:` / `cursor:` URI scheme due to security policy.
+- `bird2-lsp*.vsix` — language features;
+- `vscode-bird2-conf*.vsix` — TextMate highlighting;
+- `bird2-extension-pack*.vsix` — convenience pack.
 
-## VS Code-like IDEs (VS Code, VSCodium, Cursor, Windsurf, Trae, Kiro, code-server)
-
-### 1. Obtain the `.vsix`
-
-- Visual Studio Marketplace: download from the extension page.
-- OpenVSX: download from `https://open-vsx.org/extension/<publisher>/<name>`.
-- Private registry: download the approved package from your internal artifact store.
-
-### 2. Install via IDE command line
+Install explicitly:
 
 ```bash
-# VS Code
-code --install-extension ./birdcc.bird2-lsp.vsix
-
-# VSCodium
-codium --install-extension ./birdcc.bird2-lsp.vsix
-
-# Cursor
-cursor --install-extension ./birdcc.bird2-lsp.vsix
+code --install-extension ./bird2-lsp.vsix
+code --install-extension ./vscode-bird2-conf.vsix
 ```
 
-### 3. Install via GUI
+Use the equivalent CLI for VSCodium or another verified fork. Confirm installed IDs with
+`code --list-extensions`.
 
-Open the Extensions panel, click the `...` menu, choose **Install from VSIX**, and select the file.
+## Neovim and Vim
 
-## JetBrains IDEs (IntelliJ IDEA, WebStorm, PyCharm, GoLand, CLion)
+Use a verified release archive for `BIRD.nvim` or `BIRD.vim`, check its published checksum, and
+extract it into a native `pack/*/start/` directory. The runtime does not need the grammar
+repository's development submodules.
 
-JetBrains does not use VSIX. Use the plugin zip from JetBrains Marketplace or your private
-plugin repository:
+Mirror `@birdcc/cli` and its npm dependencies into the approved internal registry when LSP or CLI
+features are required.
 
-```bash
-# From the IDE command-line launcher (IDE must be closed)
-idea installPlugins dev.birdcc.idea
-```
+## JetBrains
 
-Or install from disk:
+Unpack an approved `vscode-bird2-conf` VSIX and import the directory containing `package.json` from
+**Editor → TextMate Bundles**. There is no verified native BIRD JetBrains plugin archive.
 
-1. Open **Settings/Preferences → Plugins**.
-2. Click the gear icon → **Install Plugin from Disk...**.
-3. Select the downloaded plugin archive.
-4. Restart the IDE.
+## Verify
 
-## Verifying offline installation
-
-- Open a `bird.conf`, `bird2.conf`, or `bird3.conf` file.
-- Confirm syntax highlighting is active.
-- For VS Code-like LSP extensions, open Output and select the BIRD2 LSP channel for server logs.
-
----
-
-> ⭐ If this tooling saves you time, consider starring the relevant repositories on GitHub:
-> [BIRD-LSP](https://github.com/bird-chinese-community/BIRD-LSP) ·
-> [vscode-bird2](https://github.com/bird-chinese-community/vscode-bird2).
+- Open `.bird`, `.bird2`, `.bird3`, `bird.conf`, or `bird3.conf`.
+- Confirm the editor reports `bird2` as the compatibility language/filetype.
+- For LSP, inspect the BIRD2 LSP output or `:LspInfo`.
+- Run `birdcc --help` and `birdcc lint <test-file> --json` when the CLI is installed.

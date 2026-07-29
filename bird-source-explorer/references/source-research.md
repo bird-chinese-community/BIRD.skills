@@ -1,32 +1,77 @@
-# BIRD Source Research Guide
+# BIRD Source Research
 
-## Repositories
+## Establish revision
 
+In a local checkout:
+
+```bash
+git status --short --branch
+git rev-parse HEAD
+git describe --tags --always
+```
+
+Do not cite uncommitted content as upstream behavior without saying the tree is dirty.
+
+Official sources:
+
+- GitLab: `https://gitlab.nic.cz/labs/bird`
 - GitHub mirror: `https://github.com/CZ-NIC/bird`
-- Official GitLab: `https://gitlab.nic.cz/labs/bird`
 
-Use the GitHub mirror for deepwiki / Context7 / GitHub search. If the mirror
-lags, fall back to GitLab raw URLs.
+Prefer immutable tag or commit links.
 
-## Useful search strategies
+## Source map
 
-- **Find a keyword parser entry:** search `conf/` for the keyword string; it
-  usually maps to a `CF_KEYWORD` macro.
-- **Find a filter function:** look in `filter/f-inst.c` and `filter/filter.h`.
-- **Find a BGP attribute:** look in `proto/bgp/attr.c` and `proto/bgp/packets.c`.
-- **Find a protocol state machine:** look in `proto/<name>/<name>.c` for
-  `static struct protocol` and `proto_*` callbacks.
-- **Find an OS-specific helper:** search `sysdep/unix/` or `sysdep/linux/`.
+| Area | Start here |
+| --- | --- |
+| Global config loading | `conf/conf.c`, `conf/cf-lex.l`, `conf/confbase.Y` |
+| Filter language grammar/runtime | `filter/config.Y`, `filter/f-inst.c`, `filter/filter.h` |
+| Route tables and attributes | `nest/rt-table.c`, `nest/route.h` |
+| BGP config/runtime/attributes | `proto/bgp/config.Y`, `proto/bgp/bgp.c`, `proto/bgp/attrs.c`, `proto/bgp/packets.c` |
+| OSPF | `proto/ospf/config.Y`, `proto/ospf/ospf.c`, `proto/ospf/rt.c` |
+| CLI | `client/`, protocol-specific command hooks |
+| OS integration | `sysdep/unix/`, `sysdep/linux/` |
+| Tests | `test/` and protocol-local test fixtures |
 
-## Version tags
+Use `attrs.c`, not the obsolete/singular guess `attr.c`.
 
-When possible, pin source references to a tag:
+## Trace patterns
 
-- BIRD2: `v2.19.1`
-- BIRD3: `v3.3.1`
+### Keyword or syntax
 
-Raw file URL pattern:
+1. Search the lexer keyword table or `CF_KEYWORDS`.
+2. Find grammar productions in `conf/*.Y`, `filter/config.Y`, or `proto/*/config.Y`.
+3. Follow the semantic action into a config structure.
+4. Find the commit/runtime hook that consumes it.
+5. Find parser or integration tests.
 
-```
-https://raw.githubusercontent.com/CZ-NIC/bird/v2.19.1/proto/bgp/attr.c
-```
+### Filter method
+
+1. Search the method name in `filter/config.Y`.
+2. Identify the instruction/function in `filter/f-inst.c`.
+3. Follow helpers and value types in `filter/filter.h` or `nest/route.h`.
+4. Check error handling and mutation/copy semantics.
+
+### Protocol behavior
+
+1. Locate the protocol config and registration structure.
+2. Trace state-machine callbacks and timers.
+3. Follow packet encode/decode or route import/export hooks.
+4. Check compile-time flags and version guards.
+
+### Crash
+
+1. Match the binary build and debug symbols.
+2. Resolve the stack frame to an exact source revision.
+3. Trace ownership, bounds, state, and error cleanup around the frame.
+4. Search tests and later fixes without assuming correlation proves the cause.
+
+## Answer format
+
+State:
+
+1. revision examined;
+2. definition/registration path;
+3. runtime path;
+4. BIRD 2/3 differences;
+5. tests or coverage gap;
+6. confidence and remaining unknowns.
