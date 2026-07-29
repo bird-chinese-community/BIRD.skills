@@ -1,22 +1,14 @@
 {
   "name": "bird-troubleshooting",
-  "description": "Diagnose complex BIRD routing-daemon problems that cross configuration, source-code, and tooling boundaries.",
-  "version": "1.1.0",
+  "description": "Diagnose BIRD incidents across project discovery, parsing, runtime, and source evidence.",
+  "version": "2.0.0",
   "author": {
     "name": "bird-chinese-community"
   },
   "homepage": "https://github.com/bird-chinese-community/BIRD.skills/tree/main/bird-troubleshooting",
   "repository": "https://github.com/bird-chinese-community/BIRD.skills",
   "license": "MIT",
-  "keywords": [
-    "bird",
-    "bird2",
-    "bird3",
-    "troubleshooting",
-    "diagnostics",
-    "debug",
-    "birdcc"
-  ],
+  "keywords": ["bird", "bird2", "bird3", "troubleshooting", "diagnostics", "debug", "birdcc"],
   "skills": ".",
   "agents": "agents/"
 }

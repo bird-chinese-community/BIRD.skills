@@ -27,6 +27,8 @@ Plugin 针对特定 Agent 提供原生安装。它可以安装整个 bundle，�
 ```bash
 /plugin marketplace add bird-chinese-community/BIRD.skills
 /plugin install bird-agent@bird-skills
+/plugin install bird-source-explorer@bird-skills
+/plugin install bird-troubleshooting@bird-skills
 /plugin install birdcc-installer@bird-skills
 /plugin install birdcc-cicd@bird-skills
 ```
@@ -38,6 +40,8 @@ Plugin 针对特定 Agent 提供原生安装。它可以安装整个 bundle，�
 ```bash
 copilot plugin marketplace add bird-chinese-community/BIRD.skills
 copilot plugin install bird-agent@bird-skills
+copilot plugin install bird-source-explorer@bird-skills
+copilot plugin install bird-troubleshooting@bird-skills
 copilot plugin install birdcc-installer@bird-skills
 copilot plugin install birdcc-cicd@bird-skills
 ```
@@ -47,6 +51,8 @@ copilot plugin install birdcc-cicd@bird-skills
 ```text
 /plugin marketplace add bird-chinese-community/BIRD.skills
 /plugin install bird-agent@bird-skills
+/plugin install bird-source-explorer@bird-skills
+/plugin install bird-troubleshooting@bird-skills
 /plugin install birdcc-installer@bird-skills
 /plugin install birdcc-cicd@bird-skills
 ```
@@ -87,6 +93,8 @@ droid plugin marketplace add https://github.com/bird-chinese-community/BIRD.skil
 
 ```bash
 droid plugin install bird-agent@BIRD.skills
+droid plugin install bird-source-explorer@BIRD.skills
+droid plugin install bird-troubleshooting@BIRD.skills
 droid plugin install birdcc-installer@BIRD.skills
 droid plugin install birdcc-cicd@BIRD.skills
 ```
@@ -127,12 +135,18 @@ pi install git:github.com/bird-chinese-community/BIRD.skills
 pi -e /path/to/BIRD.skills
 ```
 
-### 3. Skills 安装
+## 3. Skills 安装
 
-如果你的平台不支持 plugin，可以使用 `skills.sh` 作为快速降级方案。该命令会一次性安装全部三个 skills：
+如果你的平台不支持 plugin，可以使用 `skills.sh` 作为快速降级方案。该命令会一次性安装全部五个 skills：
 
 ```bash
-npx -y skills@latest add bird-chinese-community/BIRD.skills --skill bird-agent --skill birdcc-cicd --skill birdcc-installer -a <AGENT_NAME> -y
+npx -y skills@latest add bird-chinese-community/BIRD.skills \
+  --skill bird-agent \
+  --skill bird-source-explorer \
+  --skill bird-troubleshooting \
+  --skill birdcc-cicd \
+  --skill birdcc-installer \
+  -a <AGENT_NAME> -y
 ```
 
 > 其中 `<AGENT_NAME>` 必须替换为 [Skills.sh README (Supported Agents)](https://raw.githubusercontent.com/vercel-labs/skills/refs/heads/main/README.md) (请先阅读此文档) 中的任意一个（例如 `claude-code`、`codex`、`github-copilot`、`antigravity` 等）。
@@ -143,7 +157,7 @@ npx -y skills@latest add bird-chinese-community/BIRD.skills --skill bird-agent -
 
 安装后，你仍然可以在 Agent 设置中单独禁用不需要的 skill。
 
-### 4. 手动安装
+## 4. 手动安装
 
 如果 plugin 和 `skills.sh` 都不适用（例如 Cursor 或 OpenCode），请：
 

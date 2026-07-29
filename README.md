@@ -4,7 +4,7 @@
 
 [![License](https://img.shields.io/github/license/bird-chinese-community/BIRD.skills)](./LICENSE) [![GitHub stars](https://img.shields.io/github/stars/bird-chinese-community/BIRD.skills)](https://github.com/bird-chinese-community/BIRD.skills/stargazers)
 
-> Agent skills for writing, validating, formatting, and shipping BIRD (BIRD1/2/3) routing daemon configurations.
+> Agent skills for BIRD 2/3 projects, editor tooling, CI/CD, source research, and incident diagnosis. BIRD 1 is handled as a legacy, best-effort target.
 
 ## Which skill do I need?
 
@@ -18,11 +18,11 @@
 
 ### Skill descriptions
 
-- **[`bird-agent`](./bird-agent)** — Write, validate, format, and debug BIRD (BIRD1/2/3) routing daemon configs. Use when the user mentions `bird.conf`, `bird2.conf`, `bird3.conf`, `bird6.conf`, `bird.config.json`, `birdcc lint/fmt`, `bird -p` validation, BIRD filter syntax, or BGP/routing configuration questions.
-- **[`bird-source-explorer`](./bird-source-explorer)** — Explore the BIRD C source code to answer implementation-level questions. Use when the user asks how a feature, protocol, filter function, or attribute is implemented, or suspects a BIRD bug.
-- **[`bird-troubleshooting`](./bird-troubleshooting)** — Diagnose complex BIRD daemon problems by orchestrating config, source, and tooling diagnostics. Use when the daemon fails to start, crashes, or behaves unexpectedly after lint passes.
-- **[`birdcc-installer`](./birdcc-installer)** — Install BIRD editor support and the `birdcc` CLI. Use when the user asks about VSCode/VSCodium/Cursor/Windsurf/Trae/Kiro/Antigravity/Neovim/Vim/JetBrains BIRD plugins, or installing the `birdcc` command-line toolkit.
-- **[`birdcc-cicd`](./birdcc-cicd)** — Add the `setup-birdcc` GitHub Action to CI/CD workflows. Use when the user wants to lint, format, or validate BIRD configs in GitHub Actions.
+- **[`bird-agent`](./bird-agent)** — Discover project entry points, generate or migrate `bird.config.json`, and lint, format, or natively validate BIRD 2/3 configurations.
+- **[`bird-source-explorer`](./bird-source-explorer)** — Trace behavior from parser/registry definitions through runtime dispatch and tests at an exact BIRD source revision.
+- **[`bird-troubleshooting`](./bird-troubleshooting)** — Separate project discovery, static diagnostics, native parsing, live daemon state, and source evidence during incidents.
+- **[`birdcc-installer`](./birdcc-installer)** — Install the verified VS Code extensions, `BIRD.nvim`, `BIRD.vim`, JetBrains TextMate bundle, or `@birdcc/cli`, including legacy repository migrations.
+- **[`birdcc-cicd`](./birdcc-cicd)** — Build GitHub Actions from the current `setup-birdcc` contract without duplicate checkout, missing CLI installation, or stale cache inputs.
 
 ## What are Agent Skills?
 
@@ -33,9 +33,10 @@
 After installing the skills, point an agent at a workspace with BIRD files and ask naturally:
 
 ```text
-"Check this bird2.conf for errors and format it"
+"Discover this BIRD project and check every entry"
 "Install BIRD support for my editor"
 "Add BIRD validation to our GitHub Actions workflow"
+"Trace this BGP behavior through the matching BIRD source"
 ```
 
 The agent will use the right skill, run `birdcc lint` / `fmt`, validate with `bird -p`, or generate CI snippets as needed.
@@ -53,6 +54,20 @@ BIRD configs may contain sensitive AS numbers, peer IPs, BGP passwords, and BGP 
 ## Contributing
 
 See [`AGENTS.md`](./AGENTS.md) for development conventions. To add a skill, create a new folder matching the existing layout with `SKILL.md`, `agents/openai.yaml`, and references/scripts as appropriate.
+
+Repository maintenance is provided by a Python 3.14 uv project:
+
+```bash
+uv sync --locked --group dev
+uv run bird-skills check
+uv run pytest
+uv run ruff check .
+uv run ruff format --check .
+```
+
+The CLI synchronizes release metadata and every marketplace, safely links local skills, and plans or
+runs harness-neutral evaluations. See [`docs/evaluation.md`](./docs/evaluation.md) for the external
+Agent runner protocol.
 
 ## License
 

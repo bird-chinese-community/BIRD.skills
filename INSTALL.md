@@ -27,6 +27,8 @@ Plugins give you a native install for a specific harness. They let you install t
 ```bash
 /plugin marketplace add bird-chinese-community/BIRD.skills
 /plugin install bird-agent@bird-skills
+/plugin install bird-source-explorer@bird-skills
+/plugin install bird-troubleshooting@bird-skills
 /plugin install birdcc-installer@bird-skills
 /plugin install birdcc-cicd@bird-skills
 ```
@@ -38,6 +40,8 @@ Add this repository as a plugin marketplace, then install the skills you want:
 ```bash
 copilot plugin marketplace add bird-chinese-community/BIRD.skills
 copilot plugin install bird-agent@bird-skills
+copilot plugin install bird-source-explorer@bird-skills
+copilot plugin install bird-troubleshooting@bird-skills
 copilot plugin install birdcc-installer@bird-skills
 copilot plugin install birdcc-cicd@bird-skills
 ```
@@ -47,6 +51,8 @@ In an interactive Copilot session you can also use:
 ```text
 /plugin marketplace add bird-chinese-community/BIRD.skills
 /plugin install bird-agent@bird-skills
+/plugin install bird-source-explorer@bird-skills
+/plugin install bird-troubleshooting@bird-skills
 /plugin install birdcc-installer@bird-skills
 /plugin install birdcc-cicd@bird-skills
 ```
@@ -87,6 +93,8 @@ Install the skills:
 
 ```bash
 droid plugin install bird-agent@BIRD.skills
+droid plugin install bird-source-explorer@BIRD.skills
+droid plugin install bird-troubleshooting@BIRD.skills
 droid plugin install birdcc-installer@BIRD.skills
 droid plugin install birdcc-cicd@BIRD.skills
 ```
@@ -127,12 +135,19 @@ For local development, run Pi with this checkout loaded as a temporary package:
 pi -e /path/to/BIRD.skills
 ```
 
-### 3. Skills install
+## 3. Skills install
 
-If your harness does not support plugins, use `skills.sh` as a quick fallback. This installs all three skills at once:
+If your harness does not support plugins, use `skills.sh` as a quick fallback. This installs all
+five skills at once:
 
 ```bash
-npx -y skills@latest add bird-chinese-community/BIRD.skills --skill bird-agent --skill birdcc-cicd --skill birdcc-installer -a <AGENT_NAME> -y
+npx -y skills@latest add bird-chinese-community/BIRD.skills \
+  --skill bird-agent \
+  --skill bird-source-explorer \
+  --skill bird-troubleshooting \
+  --skill birdcc-cicd \
+  --skill birdcc-installer \
+  -a <AGENT_NAME> -y
 ```
 
 > Replace `<AGENT_NAME>` with any agent listed in the [Skills.sh README (Supported Agents)](https://raw.githubusercontent.com/vercel-labs/skills/refs/heads/main/README.md) (please read this first), such as `claude-code`, `codex`, `github-copilot`, `antigravity`, etc.
@@ -143,7 +158,7 @@ npx -y skills@latest add bird-chinese-community/BIRD.skills --skill bird-agent -
 
 After installation, you can still disable individual skills in your harness settings if you only need some of them.
 
-### 4. Manual install
+## 4. Manual install
 
 If neither plugins nor `skills.sh` work for your harness (for example, Cursor or OpenCode):
 

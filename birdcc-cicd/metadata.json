@@ -1,17 +1,15 @@
 {
   "name": "birdcc-cicd",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "organization": "bird-chinese-community",
-  "date": "2026-06-20",
-  "abstract": "Add the setup-birdcc GitHub Action to CI/CD workflows to lint, format, and validate BIRD configs on every pull request and push.",
+  "date": "2026-07-29",
+  "abstract": "Build GitHub Actions workflows from the current setup-birdcc contract, including explicit CLI availability, BIRD_BIN, caching, and version matrices.",
   "license": "MIT",
   "references": [
     "https://github.com/bird-chinese-community/BIRD.skills",
     "https://github.com/bird-chinese-community/setup-birdcc"
   ],
   "requires": {
-    "bins": [
-      "git"
-    ]
+    "bins": ["git"]
   }
 }

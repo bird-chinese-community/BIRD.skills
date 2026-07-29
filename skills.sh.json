@@ -4,7 +4,7 @@
   "groupings": [
     {
       "title": "BIRD Configuration",
-      "description": "Skills for writing, validating, formatting, and debugging BIRD routing daemon configuration files.",
+      "description": "Discover, lint, format, and validate BIRD projects.",
       "skills": ["bird-agent"]
     },
     {
@@ -16,6 +16,16 @@
       "title": "BIRD CI/CD",
       "description": "Skills for adding setup-birdcc to GitHub Actions workflows.",
       "skills": ["birdcc-cicd"]
+    },
+    {
+      "title": "BIRD Source",
+      "description": "Trace BIRD behavior through exact source revisions.",
+      "skills": ["bird-source-explorer"]
+    },
+    {
+      "title": "BIRD Operations",
+      "description": "Diagnose active BIRD incidents with layered evidence.",
+      "skills": ["bird-troubleshooting"]
     }
   ]
 }

@@ -5,7 +5,7 @@
   "owner": "bird-chinese-community",
   "interface": {
     "displayName": "BIRD Agent Skills",
-    "shortDescription": "Agent skills for BIRD routing daemon configuration, editor setup, and CI/CD workflows."
+    "shortDescription": "Agent skills for BIRD projects, editor tooling, CI/CD, source research, and incident diagnosis."
   },
   "plugins": [
     {
@@ -18,8 +18,8 @@
         "installation": "AVAILABLE"
       },
       "category": "Coding",
-      "description": "Write, validate, format, and debug BIRD routing daemon configs with parser-backed diagnostics.",
-      "version": "1.1.0"
+      "description": "Discover, lint, format, and validate BIRD 2/3 projects with parser-backed diagnostics.",
+      "version": "2.0.0"
     },
     {
       "name": "bird-source-explorer",
@@ -31,8 +31,8 @@
         "installation": "AVAILABLE"
       },
       "category": "Coding",
-      "description": "Explore the BIRD Internet Routing Daemon C source code to answer deep implementation questions and find where features, protocols, and filter functions are defined.",
-      "version": "1.1.0"
+      "description": "Trace BIRD implementation behavior through exact source revisions and runtime paths.",
+      "version": "2.0.0"
     },
     {
       "name": "bird-troubleshooting",
@@ -44,8 +44,8 @@
         "installation": "AVAILABLE"
       },
       "category": "Coding",
-      "description": "Diagnose complex BIRD routing-daemon problems that cross configuration, source-code, and tooling boundaries.",
-      "version": "1.1.0"
+      "description": "Diagnose BIRD incidents across project discovery, parsing, runtime, and source evidence.",
+      "version": "2.0.0"
     },
     {
       "name": "birdcc-cicd",
@@ -57,8 +57,8 @@
         "installation": "AVAILABLE"
       },
       "category": "Coding",
-      "description": "Add setup-birdcc to GitHub Actions workflows.",
-      "version": "1.1.0"
+      "description": "Build correct setup-birdcc GitHub Actions workflows.",
+      "version": "2.0.0"
     },
     {
       "name": "birdcc-installer",
@@ -70,8 +70,8 @@
         "installation": "AVAILABLE"
       },
       "category": "Coding",
-      "description": "Install BIRD editor support and the birdcc CLI.",
-      "version": "1.1.0"
+      "description": "Install and migrate verified BIRD editor support and the birdcc CLI.",
+      "version": "2.0.0"
     }
   ]
 }

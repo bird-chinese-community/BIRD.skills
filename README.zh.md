@@ -4,7 +4,7 @@
 
 [![License](https://img.shields.io/github/license/bird-chinese-community/BIRD.skills)](./LICENSE) [![GitHub stars](https://img.shields.io/github/stars/bird-chinese-community/BIRD.skills)](https://github.com/bird-chinese-community/BIRD.skills/stargazers)
 
-> 为 BIRD（BIRD1/2/3）路由守护进程提供编写、验证、格式化与 CI/CD 一站式支持的 Agent Skills。
+> 面向 BIRD 2/3 项目发现、编辑器工具链、CI/CD、源码追踪和故障诊断的 Agent Skills；BIRD 1 仅按旧版目标提供尽力而为的支持。
 
 ## 按场景选择 Skill
 
@@ -18,11 +18,11 @@
 
 ### Skill 简介
 
-- **[`bird-agent`](./bird-agent)** — 编写、验证、格式化和调试 BIRD（BIRD1/2/3）路由守护进程配置。当用户提到 `bird.conf`、`bird2.conf`、`bird3.conf`、`bird6.conf`、`bird.config.json`、`birdcc lint/fmt`、`bird -p` 验证、BIRD filter 语法或 BGP/路由配置问题时使用。
-- **[`bird-source-explorer`](./bird-source-explorer)** — 探索 BIRD C 源码，回答实现层面的问题。当用户询问某个特性、协议、filter 函数或属性在 BIRD 内部如何实现，或怀疑是 BIRD bug 时使用。
-- **[`bird-troubleshooting`](./bird-troubleshooting)** — 通过编排配置、源码和工具链诊断来排查复杂的 BIRD 守护进程问题。当守护进程无法启动、崩溃，或在 lint 通过后行为异常时使用。
-- **[`birdcc-installer`](./birdcc-installer)** — 安装 BIRD 编辑器支持与 `birdcc` CLI。当用户询问 VSCode/VSCodium/Cursor/Windsurf/Trae/Kiro/Antigravity/Neovim/Vim/JetBrains 的 BIRD 插件，或安装 `birdcc` 命令行工具集时使用。
-- **[`birdcc-cicd`](./birdcc-cicd)** — 将 `setup-birdcc` GitHub Action 添加到 CI/CD 工作流。当用户希望在 GitHub Actions 中 lint、format 或验证 BIRD 配置时使用。
+- **[`bird-agent`](./bird-agent)** — 发现项目入口、生成或迁移 `bird.config.json`，并 lint、format 或原生验证 BIRD 2/3 配置。
+- **[`bird-source-explorer`](./bird-source-explorer)** — 在精确源码版本上，从 parser/registry 定义一路追踪到运行时 dispatch 与测试。
+- **[`bird-troubleshooting`](./bird-troubleshooting)** — 在故障中分离项目发现、静态诊断、原生解析、在线守护进程状态与源码证据。
+- **[`birdcc-installer`](./birdcc-installer)** — 安装经过上游验证的 VS Code 扩展、`BIRD.nvim`、`BIRD.vim`、JetBrains TextMate bundle 或 `@birdcc/cli`，并处理旧仓库名迁移。
+- **[`birdcc-cicd`](./birdcc-cicd)** — 按当前 `setup-birdcc` 契约构建 GitHub Actions，避免重复 checkout、CLI 实际缺失和过时缓存输入。
 
 ## 什么是 Agent Skills？
 
@@ -33,9 +33,10 @@
 安装 skills 后，将 Agent 放入包含 BIRD 配置文件的工作区，并用自然语言提问：
 
 ```text
-"检查并格式化这个 bird2.conf"
+"发现这个 BIRD 项目并检查所有入口"
 "为我的编辑器安装 BIRD 支持"
 "给 GitHub Actions 工作流加上 BIRD 校验"
+"按对应源码版本追踪这个 BGP 行为"
 ```
 
 Agent 会自动匹配对应 Skill，按需运行 `birdcc lint` / `fmt`、通过 `bird -p` 验证，或生成 CI 配置片段。
@@ -53,6 +54,20 @@ BIRD 配置通常包含敏感的 AS 号、对端 IP 等信息。请勿将生产�
 ## 贡献
 
 开发约定请参阅 [`AGENTS.md`](./AGENTS.md)。新增 skill 时，请按现有结构创建文件夹，包含 `SKILL.md`、`agents/openai.yaml` 以及必要的 references/scripts。
+
+仓库维护工具采用 Python 3.14 与 uv：
+
+```bash
+uv sync --locked --group dev
+uv run bird-skills check
+uv run pytest
+uv run ruff check .
+uv run ruff format --check .
+```
+
+统一 CLI 可同步版本元数据与所有 Marketplace、以安全方式链接本地 Skills，并生成或执行与
+Agent 平台无关的评测计划。外部 Agent Runner 协议详见
+[`docs/evaluation.md`](./docs/evaluation.md)。
 
 ## 开源协议
 

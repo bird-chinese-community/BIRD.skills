@@ -1,9 +1,9 @@
 {
   "name": "bird-troubleshooting",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "organization": "bird-chinese-community",
-  "date": "2026-06-20",
-  "abstract": "Diagnose complex BIRD routing-daemon problems that cross configuration, source-code, and tooling boundaries.",
+  "date": "2026-07-29",
+  "abstract": "Diagnose BIRD incidents by separating project discovery, static analysis, native parsing, live runtime state, and source evidence.",
   "license": "MIT",
   "references": [
     "https://github.com/bird-chinese-community/BIRD.skills",

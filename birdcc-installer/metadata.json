@@ -1,14 +1,17 @@
 {
   "name": "birdcc-installer",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "organization": "bird-chinese-community",
-  "date": "2026-06-20",
-  "abstract": "Install BIRD editor support and the @birdcc/cli (birdcc) command-line toolkit across VSCode, VSCodium, Cursor, Windsurf, Neovim, Vim, JetBrains, and more.",
+  "date": "2026-07-29",
+  "abstract": "Install and migrate verified BIRD editor tooling and @birdcc/cli across VS Code-like editors, Neovim, Vim, and JetBrains TextMate bundles.",
   "license": "MIT",
   "references": [
     "https://github.com/bird-chinese-community/BIRD.skills",
     "https://github.com/bird-chinese-community/vscode-bird2",
     "https://github.com/bird-chinese-community/BIRD.nvim",
+    "https://github.com/bird-chinese-community/BIRD.vim",
+    "https://github.com/bird-chinese-community/BIRD-tm-language-grammar",
+    "https://marketplace.visualstudio.com/items?itemName=BIRDCC.bird2-extension-pack",
     "https://open-vsx.org/extension/birdcc/bird2-lsp"
   ],
   "requires": {
