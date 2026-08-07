@@ -9,10 +9,10 @@ importers:
   .:
     devDependencies:
       oxfmt:
-        specifier: latest
+        specifier: 0.55.0
         version: 0.55.0
       oxlint:
-        specifier: latest
+        specifier: 1.70.0
         version: 1.70.0
 
 packages:
