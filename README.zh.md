@@ -44,7 +44,7 @@ Agent 会自动匹配对应 Skill，按需运行 `birdcc lint` / `fmt`、通过 
 ## 安装方式
 
 ```prompt
-运行 `npx skills add "https://github.com/bird-chinese-community/BIRD.skills" --skill '*'` 并立即为我的 Agent 平台安装 BIRD skills。请读取完整输出（如有必要，先重定向到临时文件再阅读）。如果我的平台支持插件市场，请改为阅读 https://raw.githubusercontent.com/bird-chinese-community/BIRD.skills/main/INSTALL.zh.md 并优先使用 Plugin 安装。
+阅读 https://raw.githubusercontent.com/bird-chinese-community/BIRD.skills/main/INSTALL.zh.md，读取完整内容后立即为我的 Agent 平台安装 BIRD skills。
 ```
 
 ## 安全提示
