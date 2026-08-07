@@ -113,7 +113,13 @@ Update later:
 gemini extensions update BIRD.skills
 ```
 
-> Note: Google is sunsetting Gemini CLI in favor of Antigravity CLI. New users should consider installing via Antigravity instead.
+> Note: Google discontinued Gemini CLI for personal users on 2026-06-18 in favor of Antigravity CLI. The commands above only remain for legacy installs — new users should install via Antigravity instead.
+
+### Agent Plugins 1.0 clients (VS Code, Kiro, …)
+
+The repository root is an [Agent Plugins 1.0](https://agent-plugins.org/specification) conformant plugin: `plugin.json` declares the canonical `$schema`, `skills/` exposes all five skills at the spec's fixed discovery location, and `mcp.json` provides the MCP configuration. Any conformant client (VS Code, GitHub Copilot, Kiro, and others listed at [agent-plugins.org](https://agent-plugins.org)) can load this repository directly as one plugin.
+
+In VS Code, run **Chat: Install Plugin From Source** and point it at this repository, or install through the Copilot CLI commands above.
 
 ### Kimi Code CLI (Kimi Code)
 

@@ -52,6 +52,24 @@ state before citing a neighboring checkout.
 - There is no `cache-pnpm` input; pnpm-store caching is automatic when dependency installation is
   enabled, while `cache-turbo` controls only Turbo cache.
 
+## Agent Plugins 1.0 conformance
+
+The repository root is an [Agent Plugins 1.0](https://agent-plugins.org/specification) plugin,
+migrated additively (vendor manifests stay in place):
+
+- Root `plugin.json` declares the canonical `$schema`
+  (`https://agent-plugins.org/schemas/1.0.0/plugin.schema.json`). Keep the Claude-style `skills` and
+  `agents` pointer fields — conformant clients report and ignore them, and Claude Code needs them.
+- `skills/` is a symlink farm (`skills/<name> -> ../<name>`) exposing every skill at the spec's
+  fixed discovery location. Do not move skill directories; add a symlink here when adding a skill.
+  The Python tooling intentionally ignores symlinks during skill discovery.
+- Root `mcp.json` is the spec-format MCP manifest for `bird-docs-query`
+  (`type: "stdio"`, `${PLUGIN_ROOT}` placeholders). `bird-agent/.mcp.json` remains the Claude Code
+  copy; keep both in sync when the server launch changes.
+
+Marketplace formats remain vendor-private (Agent Plugins 1.0 defines none). Gemini CLI was
+discontinued for personal users on 2026-06-18; Antigravity CLI (`agy plugin install`) replaces it.
+
 ## Skill structure
 
 Every skill contains:

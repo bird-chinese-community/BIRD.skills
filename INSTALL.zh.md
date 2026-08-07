@@ -113,7 +113,13 @@ gemini extensions install https://github.com/bird-chinese-community/BIRD.skills
 gemini extensions update BIRD.skills
 ```
 
-> 注意：Google 已逐步停止维护 Gemini CLI，推荐新用户直接通过 Antigravity 安装。
+> 注意：Google 已于 2026-06-18 对个人用户停止 Gemini CLI 服务，替代品为 Antigravity CLI。上述命令仅为存量安装保留——新用户请改用 Antigravity 安装。
+
+### Agent Plugins 1.0 客户端（VS Code、Kiro 等）
+
+本仓库根目录是一个符合 [Agent Plugins 1.0](https://agent-plugins.org/specification) 规范的插件：`plugin.json` 声明了 canonical `$schema`，`skills/` 在规范固定发现位置暴露全部五个 skills，`mcp.json` 提供 MCP 配置。任何兼容客户端（VS Code、GitHub Copilot、Kiro 等，完整列表见 [agent-plugins.org](https://agent-plugins.org)）都可以把本仓库直接作为一个插件加载。
+
+在 VS Code 中运行 **Chat: Install Plugin From Source** 并指向本仓库，或使用上文 Copilot CLI 命令安装。
 
 ### Kimi Code CLI (Kimi Code)
 

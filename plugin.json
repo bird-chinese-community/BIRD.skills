@@ -1,4 +1,5 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bird-skills",
   "description": "Agent skills for BIRD projects, editor tooling, CI/CD, source research, and incident diagnosis.",
   "version": "2.0.0",
