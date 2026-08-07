@@ -44,7 +44,7 @@ The agent will use the right skill, run `birdcc lint` / `fmt`, validate with `bi
 ## Installation
 
 ```prompt
-Read https://raw.githubusercontent.com/bird-chinese-community/BIRD.skills/main/INSTALL.md and install the BIRD skills for my harness.
+Run `npx skills add "https://github.com/bird-chinese-community/BIRD.skills" --skill '*'` and install the BIRD skills for my harness now. Read the complete output, redirecting it to a temporary file first if necessary. If my harness supports plugin marketplaces, follow https://raw.githubusercontent.com/bird-chinese-community/BIRD.skills/main/INSTALL.md and prefer the plugin install instead.
 ```
 
 ## Security

@@ -156,6 +156,20 @@ npx -y skills@latest add bird-chinese-community/BIRD.skills \
 >
 > Note: You must ask the user for consent before choosing whether to install "only under the current project" or "globally" (global is recommended).
 
+### Prompt form
+
+Instead of running the command yourself, paste this prompt into your agent — it mirrors the prompt on our [skills.sh listing](https://skills.sh/bird-chinese-community/bird.skills) and installs all five skills for your detected agents:
+
+```prompt
+Run `npx skills add "https://github.com/bird-chinese-community/BIRD.skills" --skill '*'` and install the BIRD skills for my harness now. Read the complete output, redirecting it to a temporary file first if necessary. Ask me before choosing between a project-level and a global (`-g`) install.
+```
+
+To try a single skill without installing it, use `skills use` instead of `skills add` and replace `'*'` with the skill name:
+
+```prompt
+Run `npx skills use "https://github.com/bird-chinese-community/BIRD.skills" --skill "bird-agent"` and follow the generated skill instructions now. Read its complete output, redirecting it to a temporary file first if necessary. Resolve relative paths from the supporting-files directory it provides.
+```
+
 After installation, you can still disable individual skills in your harness settings if you only need some of them.
 
 ## 4. Manual install

@@ -155,6 +155,20 @@ npx -y skills@latest add bird-chinese-community/BIRD.skills \
 >
 > Notes: 你必须先征得用户同意后，再选择 “仅在本 Project 下安装” 还是 “全局安装” (推荐全局安装)。
 
+### Prompt 形式
+
+你也可以不自己敲命令，把下面这段 Prompt 粘贴给你的 Agent——它与我们 [skills.sh 页面](https://skills.sh/bird-chinese-community/bird.skills)上的 Prompt 结构一致，可为检测到的所有 Agent 一次性安装全部五个 skills：
+
+```prompt
+Run `npx skills add "https://github.com/bird-chinese-community/BIRD.skills" --skill '*'` and install the BIRD skills for my harness now. Read the complete output, redirecting it to a temporary file first if necessary. Ask me before choosing between a project-level and a global (`-g`) install.
+```
+
+如需免安装试用单个 skill，将 `skills add` 换成 `skills use`，并把 `'*'` 替换为具体 skill 名：
+
+```prompt
+Run `npx skills use "https://github.com/bird-chinese-community/BIRD.skills" --skill "bird-agent"` and follow the generated skill instructions now. Read its complete output, redirecting it to a temporary file first if necessary. Resolve relative paths from the supporting-files directory it provides.
+```
+
 安装后，你仍然可以在 Agent 设置中单独禁用不需要的 skill。
 
 ## 4. 手动安装
